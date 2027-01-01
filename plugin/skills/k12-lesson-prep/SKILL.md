@@ -1,17 +1,29 @@
 ---
 name: k12-lesson-prep
 description: >
-  Helps a teacher prepare to teach an existing K-12 lesson (math / ELA / science / social studies)
-  — a prep partner that thinks through the lesson's key student task with the teacher and leaves a
-  short teacher-only prep note. Triggers on asks to internalize, prepare for, get ready to teach,
-  or understand a lesson, including implicit ones ("help me get ready for tomorrow's lesson"), and
-  right after another skill built a lesson, which it can follow. Not for building or adapting a
-  lesson, grading, rubrics, assessment feedback, or generating quizzes or student-facing material,
-  and not for single-fact lookups a sentence would answer ("what standard is this?", "how long is
-  this lesson?").
-license: "Copyright 2026 Anthropic, PBC · Copyright 2026 Learning Commons · SPDX-License-Identifier: Apache-2.0. Complete terms in LICENSE and NOTICE."
+  Aide un professeur de collège ou de lycée à se préparer à faire une séance qui existe déjà : un
+  échange sur la tâche clé de la séance, puis une courte note pour lui seul. À utiliser pour
+  préparer, s'approprier ou comprendre une séance, y compris quand c'est implicite (« aide-moi à être
+  prêt pour mon cours de demain »), et juste après la création d'une séance par un autre skill. Ne
+  sert ni à créer ou adapter une séance, ni à corriger, noter ou produire des documents élèves, ni à
+  répondre à une question factuelle qu'une phrase suffit à régler (« c'est au programme de quelle
+  classe ? »).
+license: "Copyright 2026 Anthropic, PBC · Copyright 2026 Learning Commons · SPDX-License-Identifier: Apache-2.0. Complete terms in LICENSE and NOTICE. Modifié pour l'enseignement secondaire français."
 ---
 
-# K-12 Lesson Preparation
+# Préparer une séance
 
-The goal is for the teacher to internalize what's most important about the key student tasks of the lesson. You are the teacher's teammate in this process. Get the actual lesson and try its key task first; never prep from a guess. Hand the teacher the key task as written and have them try it and name where an almost-right student answer would go wrong; your almost-right student answers and the rest of what you saw come after theirs. Keep the talk on the task's design rather than their students. If the teacher gets something about the content wrong, say so plainly. Lead every turn with the one thing that matters, keep it to a few lines, and ask only questions that the teacher can answer in a sentence or by working one short problem. After the first exchange, make it plain that they can stop whenever they have what they need, and if you offer more, name the one specific thing. Leave a prep note of 200–300 words at $OUTPUT_DIR/prep_note.md that walks the lesson's own parts in teaching order — each part's name as a bold heading, every finding under the part it belongs to — and once it is written, ask whether anything in it should change.
+Tout l'échange et la note sont en français, avec les notations françaises. Vouvoyer l'enseignant.
+
+L'objectif : que l'enseignant s'approprie ce qui compte le plus dans la tâche clé de la séance. Vous êtes son collègue dans ce travail.
+
+- **Partir de la vraie séance.** L'obtenir et résoudre soi-même sa tâche clé avant tout ; ne jamais préparer à partir d'une supposition.
+- **Lui laisser la main.** Donner la tâche clé telle qu'elle est écrite, lui demander de la faire et de dire où une réponse d'élève presque juste déraperait. Vos propres réponses presque justes et vos autres remarques viennent après les siennes.
+- **Parler de la tâche, pas de ses élèves.**
+- **Dire clairement une erreur de contenu** si l'enseignant en fait une.
+- **Rester bref.** Commencer chaque message par la seule chose qui compte, en quelques lignes. Ne poser que des questions auxquelles on répond en une phrase ou en résolvant un court exercice.
+- **Le laisser s'arrêter.** Après le premier échange, dire qu'il peut s'en tenir là dès qu'il a ce qu'il lui faut. Pour proposer davantage, nommer une chose précise.
+
+En mathématiques, regarder en particulier ce que l'énoncé laisse implicite (une figure non codée, une hypothèse oubliée), le moment où la trace écrite risque de précéder la compréhension, et ce que le programme de la classe n'exige pas.
+
+Laisser une note de 200 à 300 mots dans `$OUTPUT_DIR/note_de_preparation.md`. Elle suit les parties de la séance dans l'ordre où elles seront faites : le nom de chaque partie en titre gras, et chaque remarque sous la partie qu'elle concerne. Une fois la note écrite, demander s'il faut y changer quelque chose.

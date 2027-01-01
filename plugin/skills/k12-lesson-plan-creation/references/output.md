@@ -4,6 +4,10 @@ Loaded by `k12-lesson-plan-creation` at Step 5, before making any document, on e
 rule here is a hard requirement for the CONTENT of the documents. How the documents look is decided
 by the path (`rendering/claude-artifact.md` or `rendering/docx.md`), not here.
 
+**French edition.** These rules are in English, but every word a teacher or student reads is in French,
+with French mathematical notation (`references/math.md`). Classes run from 6e to terminale; wherever a
+rule mentions K–5, it does not apply.
+
 ## The document set
 
 Every lesson package has:
@@ -11,11 +15,10 @@ Every lesson package has:
 - **Lesson plan** (teacher-facing) — the subject file's section structure.
 - **Observation template** (teacher-facing) — how to use it, the look-fors, the anticipated
   misconceptions, room to note what each student did, and the exit-ticket sort.
-- **Student materials** (student-facing) — **only when students hold a printed page.** A K-2 phonics
-  or oral lesson may have none; a source-heavy lesson may have this AND a separate **source
-  packet**. The subject file says what belongs on the student page; adapt it to the lesson. If the
-  teacher asked for leveled/tiered student materials, label them Group A / B / C (A = below, B = at,
-  C = above grade level) — level wording stays in the teacher-facing documents.
+- **Student materials** (student-facing) — **only when students hold a printed page.** An
+  oral lesson may have none. The subject file says what belongs on the student page; adapt it to the lesson. If the
+  teacher asked for leveled/tiered student materials, label them Groupe A / B / C (A = étayage, B = attendu,
+  C = approfondissement) — level wording stays in the teacher-facing documents.
 - Any other page the lesson needs (cards, a sorting mat, a template) ships with the package.
 
 Anything that appears in more than one document — a problem, a source, the exit ticket, vocabulary,
@@ -41,8 +44,8 @@ out what merely demonstrates rigor. Headings use sentence case.
   is emphasized highlights nothing.
 - Each instruction lives in exactly one place; a phase's opening line sets up, what follows carries
   the content; neither repeats the other.
-- Quote the standard verbatim exactly once. Everywhere else — prerequisite grounding, forward
-  connections — reference by code plus a gist of ten words or fewer; never re-paste full standard
+- State the attendu in full, as the référentiel words it, exactly once. Everywhere else — prerequisite grounding, forward
+  connections — reference by class and theme plus a gist of ten words or fewer; never re-paste full standard
   text.
 - A section that runs past about half a page of continuous prose must be restructured.
 
@@ -63,9 +66,8 @@ A teacher trusts the package because every part agrees with every other part:
   student page has students use (a handout, cards, a manipulative, a source, a tool) is named in the
   plan's Materials and in the phase that uses it; the exit ticket students see is word for word the
   one in the plan and on the observation template.
-- Student tasks match the skill the standard names, in both directions. Decoding, spelling,
-  and writing skills happen on paper — students read and write real words on a student page.
-  Listening and speaking skills get spoken, pointed, sorted, drawn, or circled responses.
+- Student tasks match the skill the attendu names: "démontrer" gets a written proof, "représenter" a
+  drawing or graph, "calculer" a computation.
   The lesson's scope statement binds every task that follows it.
 - Scripts and worked examples are final say-aloud text: every step decided before it lands
   on the page, exactly what the teacher says.
@@ -78,29 +80,28 @@ A teacher trusts the package because every part agrees with every other part:
 ## Reading level and workload
 
 Student-facing text reads at the students' reading level —
-which the teacher may state separately from the grade ("my 6th graders read at a 2nd–4th
-grade level" means grade-6 content carried in sentences a 2nd–4th grade reader can read:
-short sentences, everyday words, one instruction at a time). Size the student work to the
+which the teacher may state separately from the class ("mes 6e lisent comme des CE2" means 6e
+content carried in short sentences, everyday words, one instruction at a time). As a guide, keep
+sentences under about 15 words in 6e–5e and 20 words in 4e–3e. Size the student work to the
 class period: a typical student finishes the worksheet in the minutes its phase allows.
 Say "home language," not a specific language, and print translations only into a language
 the teacher has named.
 
 **Sentence supports** are plain text where students write: a starter to begin from
-("One central idea is…") or a fill-in frame with blanks sized for the student's handwriting.
+("Je sais que…", "On en déduit que…") or a fill-in frame with blanks sized for the student's handwriting.
 A support helps the student start, not answer — it never pre-fills what the task asks for.
 Place each one on the specific task whose writing move is hardest — including the
-explain-why beside a math equation — never one bank copied across problems. K-2 students
-and multilingual learners get a support on every task that asks for composed sentences.
+explain-why beside a math equation — never one bank copied across problems. Élèves allophones
+get a support on every task that asks for composed sentences.
 Tasks that take only a number, a single word, or a drawing need none.
 
-**Writing room** should be age-appropriate: the younger the writer, the more room they need.
-Students need lines to write on when the answer is composed sentences (rule of thumb: K–5 gets
-ruled lines). Math work space is open, because computing, drawing and partitioning need a blank
+**Writing room** fits the answer: the younger the writer, the more room they need. Lines go under
+answers made of composed sentences. Math work space is open, because computing, drawing and partitioning need a blank
 surface; a math question that asks the student for a written explanation gets lines like any other
 writing task. Answers written in table cells, number lines, graphs, etc. don't need lines either.
 
-**Spell out framework names** in every teacher-facing document — *Science and Engineering
-Practice*, not bare *SEP* — a teacher should never need to look up an acronym.
+**Spell out uncommon acronyms** in every teacher-facing document. The everyday ones (PAP, PPS, DNB)
+can stay.
 
 ## Document integrity
 

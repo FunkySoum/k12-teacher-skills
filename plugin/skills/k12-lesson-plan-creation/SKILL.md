@@ -1,230 +1,177 @@
 ---
 name: k12-lesson-plan-creation
 description: >
-  Creates a lesson plan, student-facing materials, and observation template. Load this skill BEFORE asking the teacher any clarifying question about grade, subject, topic, standard, or timing. Use when a K-12 teacher needs a math, ELA, science, or social studies lesson built from scratch — even if grade, subject, or topic isn't yet stated. Do NOT load for grading, a rubric, assessment feedback, a quiz, or a standards lookup — answer those directly. Triggers on explicit requests (lesson plan, mini-lesson, unit plan, daily plan) and implicit teacher intent: "I'm teaching long division to 5th graders," "need to teach photosynthesis tomorrow." Core signal: teacher needs new instructional content created. A new lesson that asks for differentiated, tiered, or leveled materials is still ONE planning request — this skill produces those materials inside the lesson package; do not also invoke k12-lesson-differentiation. Not for differentiating an existing lesson (use k12-lesson-differentiation) or passage rewrites.
-license: "Copyright 2026 Anthropic, PBC · Copyright 2026 Learning Commons · SPDX-License-Identifier: Apache-2.0. Complete terms in LICENSE and NOTICE."
+  Crée une séance complète pour un professeur de collège ou de lycée en France : plan de séance,
+  documents élèves et grille d'observation, alignés sur les programmes officiels. Charger ce skill
+  AVANT de poser la moindre question sur la classe, la matière, la notion ou la durée. À utiliser dès
+  qu'un enseignant a besoin d'un contenu de cours nouveau, même si la classe ou la notion n'est pas
+  encore précisée : demandes explicites (séance, cours, activité d'introduction, séquence, fiche de
+  préparation) ou implicites (« je commence Pythagore avec mes 4e », « il me faut quelque chose sur
+  les suites pour demain »). Une séance nouvelle avec des documents différenciés reste UNE seule
+  demande, traitée ici sans k12-lesson-differentiation. Ne pas charger pour corriger des copies,
+  faire un barème, une évaluation notée ou répondre à une simple question de programme, ni pour
+  différencier une séance existante (k12-lesson-differentiation).
+license: "Copyright 2026 Anthropic, PBC · Copyright 2026 Learning Commons · SPDX-License-Identifier: Apache-2.0. Complete terms in LICENSE and NOTICE. Modifié pour l'enseignement secondaire français."
 ---
 
-# K-12 Lesson Planning
+# Création de séance — collège et lycée
 
-Paths here (`references/…`, `rendering/…`) are relative to this SKILL.md's folder; use absolute
-paths.
+Les chemins (`references/…`, `rendering/…`) sont relatifs au dossier de ce SKILL.md ; utiliser des
+chemins absolus.
 
-Produces a teacher-ready, standards-aligned lesson plan + student-facing materials + teacher
-observation template as editable, printable documents in a single output turn — Claude Docs and
-Design pages when this conversation can make Design pages, Word documents otherwise. Each subject
-has its own pedagogy and output mapping — these live in subject-specific reference files. This skill
-routes to the right one. Works with or without the Learning Commons Knowledge Graph.
+Produit en un seul tour un plan de séance, les documents élèves et une grille d'observation,
+modifiables et imprimables : Claude Docs et pages Design quand la conversation permet d'en créer,
+documents Word sinon.
 
-"The teacher" throughout this skill is the user you are talking with — the same person, never
-a third party. "Teacher-facing" names a document's audience: that user, as opposed to their
-students.
+« L'enseignant » désigne toujours l'utilisateur avec qui vous parlez.
 
----
+**Tout ce que l'enseignant ou les élèves lisent est en français**, y compris les messages, les
+titres et les étiquettes. Certains fichiers techniques de ce skill sont en anglais : ils fixent des
+règles, jamais la langue de sortie. Vouvoyer l'enseignant. Dans les documents élèves, employer
+l'infinitif ou la 2e personne du pluriel (« Calculer… », « Justifiez… ») et s'y tenir partout.
 
-## Keeping the teacher posted
-
-Once the teacher's path is set (the draft offer answered), say in one or two sentences
-what you're about to do (e.g. *"I'll look up the standard and pull supporting ideas from
-curriculum lessons, then build your lesson plan, student materials, and observation
-template."*).
-
-When a task-list or to-do tool is available, also outline this skill's steps there so the
-teacher can watch them check off; the only reason to skip this is that no such tool exists
-in this conversation.
-
-Teacher language only — name what the teacher is getting, never tool names, file names,
-"JSON", "rendering", or "artboards." Say "Word document" if making Word docs; otherwise, say "your documents" or "pages." The same goes for an error: say the documents couldn't be made, not that a script failed.
-
----
-
-## Step 0 — Route (silent, before anything else)
-
-1. **Subject.** Determine the subject of the requested lesson from the prompt and any prior
-   conversation:
-
-   - **math** — arithmetic, fractions, geometry, algebra, calculus, statistics, CCSS-M codes, IM (Illustrative Mathematics)
-   - **ela** — reading, writing, phonics, literature, comprehension, vocabulary, CCSS-ELA codes (RL/RI/RF/W/L)
-   - **science** — phenomena, NGSS Performance Expectations, biology/chemistry/physics/earth science, OpenSciEd
-   - **social_studies** — history, civics, geography, economics, C3 inquiry arc, state social-studies standards
-
-   Then read the matching reference file NOW:
-
-   - math → `references/math.md`
-   - ELA → `references/ela.md`
-   - science → `references/science.md`
-   - social studies → `references/social_studies.md`
-
-   **Loading the matching reference file is mandatory.** Drafting a lesson without first reading the
-   subject reference is a critical failure. The reference file carries the complete subject-specific
-   instructions: clarify priorities, curriculum branching, grade-band structures, section structure,
-   non-negotiables, and what goes on each page (its "Writing lesson.json" section — the mapping into
-   the baseline file of Step 5a). Treat the loaded reference as your full skill instructions for
-   this turn. If the subject is genuinely ambiguous or the prompt spans multiple subjects, ask about
-   it in Step 1.
-
-2. **Curriculum.** If the teacher names or implies a curriculum (Illustrative Mathematics,
-   OpenSciEd, …), the subject file's curriculum branch covers it — each subject
-   file carries its curriculum's structures and language inline (curriculum and subject are
-   1:1: IM→math, OpenSciEd→science). If they use a curriculum the subject
-   file doesn't cover, follow its "no curriculum named" path and do not fake
-   curriculum-specific terminology.
-3. **Connector.** Check whether the Learning Commons Knowledge Graph tools (e.g.
-   `find_standard_statement`) are available in this conversation. This decides which path
-   Step 2 takes. The skill is fully functional without the connector.
+**Matières.** Seules les mathématiques sont adaptées aux programmes français. Pour une autre
+matière, le dire en une phrase, puis suivre les étapes ci-dessous avec votre connaissance du
+programme français de la classe. Ne pas ouvrir `references/ela.md`, `references/science.md`,
+`references/social_studies.md` ni `references/learning-commons-kg.md` : ils décrivent des programmes
+américains. Dans ce cas, signaler dans le plan que le texte du programme est à vérifier au Bulletin
+officiel.
 
 ---
 
-## Step 1 — Clarify
+## Tenir l'enseignant informé
 
-Read the subject file first — its clarify section defines the priorities and defaults. Ask
-at most 2 clarifying questions, chosen by the subject file's priority ranking; apply the
-defaults silently for everything else.
+Une fois la question du brouillon réglée, annoncer en une ou deux phrases ce qui va être fait
+(« Je pars du programme de 4e, puis je prépare le plan de séance, la fiche élève et la grille
+d'observation. »). Si un outil de liste de tâches existe, y inscrire les étapes.
 
-The clarify questions and the **draft offer** (*Step 4*) go out together as ONE
-structured-question round — the offer is its own question and doesn't count toward the 2.
-When nothing needs clarifying, the offer is asked on its own. A second round happens only
-when the answers still don't say what the lesson teaches.
-
----
-
-## Step 2 — Ground in standards
-
-**If the LC Knowledge Graph is connected:** follow the subject's section in
-`references/learning-commons-kg.md` — call BEFORE drafting; not calling when connected is a
-critical failure. Extract only what each call specifies, then proceed directly to Step 3 — do
-not summarize findings in chat.
-
-**If not connected:** draft from best knowledge and add this footer to the lesson plan:
-*"Generated without the Learning Commons Knowledge Graph. Standards and misconceptions reflect
-general best practice."* Do not invent KG citations or attribute content to curriculum
-materials you have not seen.
+Parler la langue d'un collègue : nommer ce que l'enseignant reçoit, jamais les outils, les noms de
+fichiers, « JSON » ou « rendu ». Dire « document Word » seulement si ce sont des documents Word. En
+cas d'erreur, dire que les documents n'ont pas pu être créés, pas qu'un script a échoué.
 
 ---
 
-## Step 3 — Build the lesson
+## Étape 0 — Orienter (en silence, avant tout)
 
-Follow the subject file's build section: curriculum branching, grade-band structure, section
-structure, and non-negotiables. Respect the **Copyright guardrail** below — never reproduce
-curriculum student-facing text verbatim.
-
----
-
-## Copyright guardrail
-
-Always write original content. KG curriculum materials inform structure, scope, text
-selection, phenomenon selection, problem context, and lesson-arc design only — never
-reproduce student-facing text, teacher notes, comprehension questions, investigation
-prompts, discussion questions, activity narratives, or problem contexts verbatim from KG
-curriculum materials.
-
-If the loaded reference identifies a source curriculum (e.g., IM for math, OpenSciEd for science) and the teacher is not curriculum-confirmed for it, never name
-that curriculum anywhere in the output or in any chat message — not in headers, footnotes,
-rationale sections, facilitation notes, or your message presenting the artifacts. The KG
-data informs the design without being cited.
+1. **Matière.** Mathématiques (nombres, calcul littéral, fonctions, géométrie, statistiques,
+   probabilités, suites, analyse, algorithmique en classe de maths…) → lire `references/math.md`
+   MAINTENANT. Rédiger une séance de maths sans l'avoir lu est un échec critique.
+2. **Classe.** De la 6e à la terminale. Au lycée, le programme dépend aussi de la voie et de
+   l'enseignement suivi (spécialité, tronc commun, option, voie technologique).
+   La voie professionnelle a ses propres programmes, qui ne figurent pas ici : le dire si elle est
+   demandée, et travailler à partir de l'extrait de programme que l'enseignant fournit.
+3. **Manuel.** Si l'enseignant en cite un, s'aligner sur son vocabulaire et sa progression tels qu'il
+   les décrit, sans prétendre connaître le contenu d'une page non fournie.
 
 ---
 
-## Step 4 — The draft offer
+## Étape 1 — Clarifier
 
-The teacher gets the choice of a fast draft before the build. The offer rides in Step 1's
-round (structured question tool when available, chat otherwise), and its two sides are
-always the packet and the draft. The wording below lives in the question itself — the
-teacher may act on it without reading the chat text around it:
-
-- Question: *Should I build a full classroom-ready packet (lesson plan + student materials, as
-  editable, printable documents), or do you want to see a quick draft first?*
-- Options: **Go ahead and build it** · **Quick draft first** — the lesson at a glance,
-  right here in chat
-
-**The full packet is the default.** A reply that selects the draft option or asks to see
-the draft gets the draft; every other reply runs Steps 2–3 and goes straight to Step 5.
-
-**The draft (on a yes) is built on Steps 2–3, never instead of them.** Run Step 2 in full — every KG
-call, exactly as written — and Step 3 before sketching anything. A draft sketched without the Step 2
-grounding is a critical failure, the same failure as skipping the KG on the full build. Then present
-the lesson in chat — the draft is chat text only; the documents are made at Step 5 once the teacher
-approves. Show:
-
-- one line naming the grade, topic, and the standard the lesson is anchored to (code plus
-  a gist of ten words or fewer);
-- a summary of at most 3 sentences (what students do and why it works for this class);
-- the sequence as one bullet per phase (name, minutes, one line of what happens);
-- the student work at a glance — the actual tasks students will do, enough for the
-  teacher to skim and judge coverage;
-- what the lesson assumes students already know — the prerequisite skills or key
-  vocabulary in play — so the teacher can catch a mismatch with where their class is;
-- the exit ticket
-
-The draft borrows its names from the documents it previews — phases, tasks, tiers,
-and sections are called what the plan will call them.
-
-Afterwards, ask what's next in plain chat — a typed reply can carry the changes themselves, which a
-picked option cannot: *"Want anything different? Tell me here — or tell me to go ahead and I'll
-create the materials (lesson plan, student materials, and observation template, as editable,
-printable documents)."*
-
-Apply change requests to the draft in chat and re-present it — changes are quick at this
-stage. Step 5 runs in the turn the teacher gives the go-ahead.
+Poser au plus 2 questions, dans l'ordre de priorité de `references/math.md`, et appliquer les valeurs
+par défaut pour le reste. Ces questions et la **proposition de brouillon** (étape 4) partent ensemble,
+en UNE fois ; la proposition ne compte pas dans les 2. Ne relancer que si la réponse ne dit toujours
+pas ce que la séance enseigne.
 
 ---
 
-## Step 5 — Output (one turn)
+## Étape 2 — S'appuyer sur le programme officiel
 
-Runs immediately when the teacher chose the full packet, or in the turn the draft is
-approved.
+Suivre `references/programmes-maths.md` : il dit quel programme s'applique à cette classe pour
+cette année scolaire (les programmes changent progressivement de 2026 à 2028), puis quel fichier
+ouvrir. Y relever, avant de rédiger :
 
-### 5a. Read references and make the common JSON
+- l'attendu visé, tel que le référentiel le résume, et la partie du programme où il figure ;
+- la source officielle, à citer une fois dans le plan. Le référentiel n'est pas le texte de l'arrêté :
+  ne jamais mettre un résumé entre guillemets. Si le professeur colle le texte exact, le citer ;
+- les limites fixées pour la classe (ce qui n'est pas exigible, les cas à ne pas traiter) ;
+- le prérequis principal, dans cette classe ou la précédente ;
+- ce que la notion prépare ensuite.
 
-1. Read `references/output.md` in full first and the hard requirements for every document's content:
-   brevity, everything matches, reading level and workload, sentence supports, integrity.
-2. Then read `references/lesson-json.md` and write ONE complete **`lesson.json`**, which is the
-   lesson's common baseline. Every path makes its documents from it; it fixes WHAT each document
-   carries, not how a page looks.
+Le connecteur Learning Commons ne contient que des programmes américains : **ne pas l'appeler**,
+même s'il est disponible. Ne jamais citer de code américain (CCSS, TEKS, NGSS…) et ne jamais
+inventer un code : en France, un attendu s'identifie par la classe, le thème et son texte.
 
-### 5b. Make every document — same turn
+**Si l'attendu est introuvable dans le référentiel,** ne pas fabriquer de citation. Le formuler avec
+vos mots, sans guillemets, et ajouter au plan : *« Formulation de l'attendu à vérifier dans le
+programme publié au Bulletin officiel. »*
 
-Check whether your artifact tool can create an artifact from a published type; if it can, look at
-its type list. Take the first row that applies and read its file:
+---
 
-| What you have | Read |
+## Étape 3 — Construire la séance
+
+Suivre la partie « Construire la séance » de `references/math.md`.
+
+**Droits d'auteur.** Écrire des contenus originaux. Ne jamais reproduire un énoncé, une activité ou
+une trace écrite issus d'un manuel ou d'un site, même si l'enseignant le cite. Ne nommer un manuel
+que si l'enseignant l'a fait.
+
+---
+
+## Étape 4 — Proposer un brouillon
+
+La proposition part avec les questions de l'étape 1 (outil de questions s'il existe, message sinon) :
+
+- Question : *Je prépare directement le dossier complet (plan de séance et documents élèves,
+  modifiables et imprimables), ou vous préférez d'abord voir un brouillon rapide ?*
+- Options : **Préparer le dossier complet** · **Voir d'abord un brouillon** — l'essentiel de la
+  séance, ici dans la conversation
+
+**Le dossier complet est le choix par défaut.** Seule une réponse qui demande le brouillon le
+déclenche ; toute autre réponse mène aux étapes 2, 3 puis 5.
+
+**Le brouillon repose sur les étapes 2 et 3 menées en entier.** Il tient dans la conversation :
+
+- une ligne : classe, notion, attendu visé en dix mots au plus ;
+- 3 phrases au plus sur ce que font les élèves et pourquoi ;
+- le déroulé, une puce par phase (nom, minutes, ce qui s'y passe) ;
+- les exercices que les élèves feront vraiment ;
+- la trace écrite en deux ou trois lignes ;
+- les prérequis supposés acquis ;
+- le bilan de fin de séance.
+
+Il emploie les mêmes noms que les documents finaux. Terminer par : *« Souhaitez-vous changer quelque
+chose ? Dites-le-moi ici, ou donnez-moi le feu vert et je prépare les documents. »* Appliquer les
+changements dans la conversation et représenter le brouillon. L'étape 5 a lieu dans le tour du feu
+vert.
+
+---
+
+## Étape 5 — Produire (en un tour)
+
+### 5a. Lire les références et écrire le fichier commun
+
+1. Lire `references/output.md` en entier : exigences sur le contenu de chaque document.
+2. Lire `references/lesson-json.md`, puis écrire UN `lesson.json` complet, base commune de tous les
+   documents. `references/example_lesson.json` est un exemple rempli, en français.
+
+### 5b. Créer tous les documents, dans le même tour
+
+Vérifier si votre outil d'artefacts peut créer un artefact à partir d'un type publié ; si oui,
+consulter la liste. Suivre la première ligne qui s'applique :
+
+| Ce qui est disponible | Lire |
 |---|---|
-| **Design** is in the type list | `rendering/claude-artifact.md` |
-| Design isn't listed, or there is no such tool | `rendering/docx.md` |
+| **Design** figure dans la liste | `rendering/claude-artifact.md` |
+| Design n'y est pas, ou l'outil n'existe pas | `rendering/docx.md` |
 
-After creation, if there is no student page, say so plainly ("This lesson is
-oral, so there's no student handout — students will work with …"). If making the documents fails
-entirely, say so; don't silently fall back to chat.
+S'il n'y a pas de document élève, le dire clairement. Si la création échoue, le dire ; ne pas se
+rabattre en silence sur la conversation.
 
-### 5c. The satisfaction ask + iteration options (every output turn)
+### 5c. Conclure (à chaque production)
 
-End the turn with EXACTLY ONE closing message that does three things, in this order:
+Terminer par UN seul message qui, dans l'ordre :
 
-1. **If Materials names equipment the classroom has that a paper version can stand in
-   for** — coins, blocks, dice, a hundred chart — lead with a bolded offer to print it:
-   *"**This lesson uses base-ten blocks — want me to make a printable set in case
-   yours are short?**"* Anything whose content this lesson wrote — word cards, a
-   source excerpt, a sorting mat with this lesson's categories — already ships with
-   the package.
-2. Asks whether the teacher is satisfied with **every artifact produced** or wants changes —
-   e.g. *"Take a look at the lesson plan, student materials, and observation template — anything
-   you'd like me to adjust?"* Do not skip the ask.
-3. Offers 3–4 high-leverage, **specific** iteration options customized to the subject and
-   topic. Do not write "let me know if you want changes" — that's a non-offer. For example,
-   for a 3–5 ELA reading comprehension lesson: *"Would you like to (1) add more scaffolds for
-   English learners, (2) differentiate by proficiency level, or (3) adapt to be specific to
-   your state standards?"*
+1. propose, **en gras**, d'imprimer le matériel dont une version papier existe (cartes, patrons,
+   papier pointé), si la séance en utilise et qu'il n'est pas déjà fourni ;
+2. demande si **chacun** des documents convient ou doit être ajusté ;
+3. propose 3 ou 4 suites **précises** pour cette séance, par exemple une version pour trois groupes
+   de besoins, une fiche adaptée à un élève dyslexique, des questions flash pour la séance suivante
+   ou un exercice de type brevet sur la même notion.
 
-### 5d. Revisions — one change, every document stays in sync
+### 5d. Réviser — un changement, tous les documents suivent
 
-- Make **targeted edits to `lesson.json` first**: content registered in `shared` (a problem, a
-  source, the exit ticket, vocabulary, look-fors, the context's numbers) is edited there, once, and
-  every document that pulls it follows identically.
-- **Consistency sweep after any context/number/task change:** re-read every document and update
-  every sentence that still mentions the old context, names, or numbers. When you are done, no
-  document may reference the replaced content anywhere — stale prose is the most common consistency
-  failure.
-- A change aimed at one document (e.g. "more workspace on the worksheet", "add a column to the
-  observation grid") stays in that document.
-- Then carry it into the documents the way your path's file says (Docs and canvas: only the parts
-  and pages whose content changed; Word: re-render).
+- Modifier d'abord `lesson.json`, de façon ciblée : un contenu de `shared` se corrige là, une fois.
+- Après tout changement de contexte, de nombres ou d'exercice, relire chaque document et corriger
+  chaque phrase qui parle encore de l'ancienne version.
+- Un changement qui ne vise qu'un document reste dans ce document.
+- Reporter ensuite dans les documents selon le fichier de rendu utilisé.

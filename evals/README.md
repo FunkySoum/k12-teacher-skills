@@ -7,6 +7,12 @@ Each rubric criterion represents a specific aspect of an LLM-generated classroom
 
 ---
 
+## Version française
+
+Les grilles de mathématiques (`math.csv`, `shared.csv`, `differentiation.csv`) sont adaptées au collège et au lycée français : attendu du programme officiel, trace écrite, notations françaises, prérequis nommés avec leur classe. Les critères restent rédigés en anglais, car ils servent de consignes à un modèle évaluateur. Les grilles `ela.csv`, `science.csv`, `social_studies.csv` et `clarifying_question.csv` sont encore américaines. La section « Data dependency » plus bas ne concerne que ces dernières : les skills adaptés n'utilisent pas le Knowledge Graph.
+
+---
+
 ## **Evals contents**
 | Rubric | Description |
 | :---- | :---- |

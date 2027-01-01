@@ -1,328 +1,221 @@
-# Math — differentiation pedagogy
+# Mathématiques — pédagogie de la différenciation
 
-Loaded by `k12-lesson-differentiation` when the subject is **math**.
+Chargé par `k12-lesson-differentiation` pour les mathématiques, de la 6e à la terminale.
 
-## Identify the source lesson and curriculum
+Relever d'abord dans la séance de départ : classe (et enseignement au lycée), attendu, objectif,
+déroulé, exercices, durée, place dans la séquence.
 
-**Detect IM use.** Before anything else, check whether the teacher is using Illustrative Mathematics. Look for signals anywhere in the conversation: explicit name ("IM", "Illustrative Mathematics", "IM 360"), IM-specific terminology (MLRs, cool-down, "Stronger and Clearer Each Time", launch-explore-discuss structure, IM unit or lesson references), or an uploaded IM teacher guide. If confirmed, treat as **IM-confirmed** throughout — use IM discourse language and structures in the teacher plan.
+Les règles d'écriture mathématique française s'appliquent partout : virgule décimale, espace entre
+les milliers, ×, [AB], (AB), A(2 ; −1,5), intervalles [2 ; 5[, €, système métrique, prénoms et
+contextes vraisemblables en France.
 
-Then detect which scenario applies:
+## Les huit règles
 
-**Scenario A — Source lesson exists in the prior conversation**
-If a lesson was produced or discussed earlier in this conversation, use it directly. Do NOT re-ask the teacher to share it.
+### R1 — Ce qui est produit
 
-**Scenario B — Teacher uploads a source lesson**
-Read the file first. Confirm: grade level, subject, standard, learning objective, lesson structure. If the file is unreadable on first attempt, surface the error clearly and ask the teacher to re-share. Do NOT silently fabricate a lesson.
+**Un seul plan pour le professeur et trois fiches purement élèves.** Jamais trois plans qui mêlent
+notes du professeur et exercices.
 
-**Scenario B2 — Teacher links a source lesson by URL**
-Fetch the URL and read its content first. Then confirm grade level, subject, standard, learning objective, and lesson structure exactly as in Scenario B. If the fetch fails or returns unusable content, surface the error clearly and ask the teacher to paste the lesson text or upload the file. Do NOT silently fabricate a lesson.
-
-**Fetching the lesson completes Step 1 only — it does NOT replace standards grounding.** Continue to Step 2 — Ground in standards. Skipping Step 2 after a URL fetch is the same critical failure as skipping it for an uploaded lesson.
-
-**Scenario C — No source lesson present**
-Ask before proceeding:
-> "Happy to differentiate. Do you have a specific lesson in mind? You can paste it, share a file, or tell me the grade + topic + standard and I'll work from that."
-
----
-
-## Standards grounding
-
-Follow **Step 2 — Ground in standards** in SKILL.md: if the Learning Commons Knowledge Graph
-is connected, use the Math section of `references/learning-commons-kg.md`; if not,
-proceed from best knowledge and add the disclaimer footer to the teacher plan.
-
-## The differentiation rules
-
-Apply all eight rules to every differentiated lesson.
-
-### R1 — Output structure
-
-**1 cohesive teacher-facing differentiation plan + 3 pure student-ready worksheets. NEVER 3 hybrid per-level lesson plans.**
-
-The hybrid pattern — 3 per-level documents each mixing teacher notes and student problems — is a specific failure mode. The teacher plan covers all levels in one document; the worksheets are student-only.
-
-### R2 — Standard scope preservation
-
-**Every level addresses the original standard. Every standard element stays in play across all levels — including the hard cases.**
-
-The standard's hardest case is exactly what below-level students most need to encounter with scaffolds, not the case to drop. Reducing the standard's cognitive scope for below-level students is not differentiation.
-
-**Engagement must be preserved at the Below tier.** Do not assign interesting real-world problem contexts to At/Above and procedural drill to Below. The same scenario, the same hook — with different supports. This is both a rigor and equity requirement.
-
-### R3 — Teach-up via named prerequisite
-
-**Below-level scaffolds route students UP to grade-level work, grounded in a named prerequisite. Not "just easier."**
-
-- ✓ "Below-level uses [visual model] to surface the [concept] from [prior standard]; students apply that representation to the grade-level problem."
-- ✗ "Below-level uses simpler numbers / shorter text / fewer steps."
-
-#### Standards framework detection
-
-Before identifying the prerequisite, determine which framework the teacher's standard belongs to. Run the following fallback chain and stop at the first step that yields a result:
-
-1. KG lookup — call find_standards_progression_from_standard with the teacher's standard code. If the KG returns a predecessor standard for the teacher's framework, use it verbatim. This is the preferred path regardless of whether the framework is CCSS, TEKS, or another state system.
-
-2. **Partial match** — the closest Common Core prerequisite standard(s) plus their **learning components** (the standard broken into smaller sub-skills). The teacher's framework has no exact equivalent, so present the standard as a CCSS proxy, and use the learning components to pick the specific prior sub-skill the Below-tier scaffold builds from.
-**Output rule for non-CCSS frameworks:** When the CCSS proxy path is taken, do not put CCSS
-codes in the main teacher plan body. Use plain-language descriptions instead:
-- In Differentiation Overview: "Below-tier scaffolds build from prior understanding of
-  [concept description], the prerequisite for [grade-level concept]."
-- In Grounded in prerequisite: "Prerequisite concept: [plain description] — aligns to
-  [CCSS proxy code] as reference, used because TEKS progressions are not yet in the KG."
-- Move the CCSS code to a single footnote at the bottom of the teacher plan: "* Prerequisite
-  grounding uses CCSS [code] as the closest aligned standard for TEKS [teacher's code]."
-A Texas teacher's plan should not contain CCSS codes in prominent positions.
-
-3. **Concept-level fallback** — if no CCSS analog exists, describe the prerequisite as a concept in plain language: *"Prerequisite concept: [description] — specific standard not available for this state framework."*
-
-The teacher plan's **Grounded in prerequisite** line must reflect which path was taken. Never leave this line blank or generic — a concept-level description is always achievable even when a standard code is not.
-
-**Why prerequisites are non-negotiable in math.** Unlike ELA or science, where "same objective, different access" is often sufficient, math learning is compounding: a student without the prior-grade concept cannot make sense of the current one through scaffolding alone. The prerequisite gap is typically the actual obstacle, not the current-grade concept. Designing around prerequisite identification — as is appropriate for other subjects — would be a pedagogical compromise in math.
-
-#### CRA entry point
-
-| Tier | CRA entry point |
-|---|---|
-| Below | Concrete (manipulative or physical model) → Representational (diagram, visual model) |
-| At | Representational → Abstract (symbolic, numeric) |
-| Above | Abstract → Connection (generalization, structural insight, forward standard) |
-
-### R4 — Below-level scaffolds
-
-**Scaffolds support thinking without revealing answers. NEVER answer-revealing hints. NEVER keyword strategies.**
-
-Failure modes:
-- ❌ Keyword strategies ("Look for 'together' — that means combining") — undermines standards that test against shortcuts
-- ❌ Algorithm pre-teaching before conceptual understanding
-- ❌ Pre-filled templates leaving only the answer blank
-- ❌ Multiple-choice when original task requires open production
-
-Acceptable scaffolds:
-- ✓ Sentence supports: "I know ____ and ____. The part I don't know is ____."
-- ✓ Visual organizers matched to the mathematical concept (see table).
-- ✓ Manipulative or concrete prompts bridging to the abstract task (CRA per R3)
-- ✓ Word banks for vocabulary (not for choosing the answer)
-- ✓ Reduced complexity with explicit transfer step: "Try with these first, then apply to the original problem."
-
-#### Concept → primary visual model
-
-| Math concept type | Primary visual model |
-|---|---|
-| Part-whole / additive reasoning | Tape diagram or part-whole diagram |
-| Multiplicative / ratio / rate reasoning | Double number line or ratio table |
-| Fractions as quantities on a number line | Number line |
-| Area / multiplication structure | Area model or array |
-| Proportional relationships / linear functions | Table of values or coordinate graph |
-| Algebraic structure / equation reasoning | Equation balance model or variable representation |
-| Geometric relationships | Labeled diagram with annotated parts |
-
-#### Scaffold density cap
-
-**Cap embedded scaffolds at 1–2 per problem.**
-
-| Type | Counts toward cap? |
-|---|:-:|
-| Embedded — printed on every problem (organizer, sentence support, hint text) | YES |
-| Header-level — vocabulary box, sentence supports at top of worksheet | NO |
-| Teacher-side — manipulatives on request, conferring prompts | NO |
-
-Pick a primary scaffold first. Only add a second if it contributes a genuinely different mode. If the second does the same cognitive work as the primary, drop it.
-
-### R5 — Required pedagogical infrastructure
-
-**Every differentiated lesson must include all four:**
-
-| Section | What it is | Where |
+| Groupe | Sens | Nom dans le plan |
 |---|---|---|
-| **Formative check** | Tiered exit ticket or mid-lesson prompt. Not "monitor students." | Teacher plan + per-level worksheet |
-| **Anchor activity** | Standard-aligned task for early finishers. Not busywork. Written student-facing in `shared.anchor_activity` and printed on every worksheet — an anchor activity that exists only as a plan description is a failure. | Teacher plan + all three worksheets |
-| **Flexible-grouping language** | Tier assignments tied to THIS lesson's evidence, explicitly revisable after the formative check. Not static ability tracks. | Teacher plan |
-| **Per-level misconception notes** | Error pattern + teacher prompt + small-group signal. KG-sourced when available. | Teacher plan |
+| A | Le prérequis n'est pas encore disponible | Étayage (groupe A) |
+| B | Prêt pour l'attendu de la classe | Attendu (groupe B) |
+| C | Attendu déjà en place | Approfondissement (groupe C) |
 
-**Every worksheet ends with one open-ended reflective prompt, on all three tiers** — e.g., "Explain your thinking," "What strategy did you use and why?" Not optional for any tier. Store it as `shared.reflect_prompt` and name it in each tier's **Worksheet tasks** line in the teacher plan — a printed task the plan never mentions is a failure. (Rubric R3.)
+### R2 — L'objectif ne change pas
 
-### R6 — Invisible modifications
+Les trois groupes travaillent le même attendu, **y compris son cas le plus difficile**. C'est
+justement celui que le groupe A a besoin de rencontrer, avec de l'aide. Retirer ce cas, c'est baisser
+l'exigence, pas différencier.
 
-**Same story / same context / same core problem across levels. Only the supports differ.**
+Le groupe A reçoit aussi les problèmes intéressants : même situation, même accroche. Jamais un
+problème concret pour les uns et des calculs à la chaîne pour les autres.
 
-What can differ: scaffolds on the worksheet; teacher conferring supports; extension prompt depth.
+### R3 — Partir du prérequis, aller vers l'attendu
 
-What must NOT differ: the problem context; the core question; the structural challenge the standard targets.
+L'aide du groupe A s'appuie sur un prérequis **nommé**, avec sa classe, et ramène à l'attendu.
 
-**Do not announce scaffold removals to students.** If a scaffold appears on Problem 1 but not Problem 3, its absence is silent — no label, aside, or comment (e.g., no "(No organizer this time)" or "Try it without the diagram"). The scaffold simply does not appear; students encounter the problem on its own terms.
+- ✓ « Le schéma en barres réactive les fractions d'une quantité (6e) ; l'élève s'en sert pour le
+  pourcentage demandé. »
+- ✗ « Des nombres plus simples, moins de questions. »
 
-Same numbers by default. Numbers may change for Below only if mathematical structure is fully preserved — do not eliminate the key challenge (e.g., do not convert fractions to whole numbers).
+En mathématiques, l'obstacle est souvent le prérequis plutôt que la notion du jour. Le chercher dans
+`references/programmes-maths.md`. S'il n'y figure pas clairement, le décrire en mots simples, avec la
+classe où il s'enseigne. Ne jamais laisser cette ligne vague.
 
-### R7 — Within-level progressive scaffolding
-
-**Each worksheet sequences problems with progressive cognitive demand.**
-
-#### Below-level fade pattern
-
-| Problem | Embedded scaffolds | Pattern |
-|---|:-:|---|
-| Problem 1 | Up to 2 | Scaffolded |
-| Problem 2 | Up to 1 | Guided |
-| Problem 3+ | 0 embedded | Independent |
-| Exit ticket | 0–1 | Mastery check |
-
-#### Above-level extension quality test
-
-Every above-level extension must answer: **what new thinking does this require that the at-level student isn't already doing?**
-
-| Type | What it requires |
+| Groupe | Entrée dans la notion |
 |---|---|
-| New cognitive operation | At-level applies; above-level analyzes, evaluates, or creates (Bloom/DOK shift) |
-| Structural insight | Generalization, equivalence, or inverse relationship the at-level treats as a single instance |
-| Forward-standard preview | A real conceptual element from a higher-grade standard — not just notation or vocabulary |
-| Open generative task | Student writes a problem, designs a counterexample, or constructs an argument from scratch |
+| A | Manipuler ou observer un cas concret → représenter → écrire en symboles |
+| B | Représenter → écrire en symboles |
+| C | Écrire en symboles → généraliser, démontrer, relier |
 
-Reject if: notation swap only, more of the same, or restatement.
+Au lycée, « concret » veut dire un cas numérique, un graphique ou quelques lignes de tableur.
 
-### R8 — Scope and defaults
+### R4 — Les aides du groupe A
 
-**If tier scope is not specified, ask ONE combined question:**
+**Elles soutiennent le raisonnement sans donner la réponse.**
 
-> "I'll differentiate this into below / at / above grade-level tiers — are those the right three? And any specific learner needs I should know about? If not, I'll apply UDL defaults (sentence stems and vocabulary support across all tiers)."
+À éviter : les mots-clés (« *en tout* veut dire additionner ») ; l'algorithme donné avant d'être
+compris ; le calcul prérempli où il ne manque que le résultat ; un QCM quand l'original demande de
+rédiger ; les « formules magiques » (produit en croix imposé, triangle de Pythagore à compléter)
+qui remplacent la compréhension.
 
-**Defaults applied silently:**
-- Tiers: below / at / above
-- UDL features: sentence stems and vocabulary glossary in **all three** student worksheets (not Below only — rubric O5)
-- Scope: full lesson including exit ticket
+À utiliser : une amorce de phrase (« Je sais que ____. Je cherche ____. ») ; une représentation à
+compléter ; un exemple résolu sur d'**autres** nombres ; un premier cas plus simple suivi d'un retour
+explicite au problème ; un cadre de démonstration (*Je sais que / Or / Donc*) avec les
+justifications à trouver ; la liste des propriétés disponibles, dont certaines inutiles ici.
 
-**FA follow-up prompt — ask after generating the default plan:**
+| Notion | Représentation principale |
+|---|---|
+| Problèmes additifs et multiplicatifs, fractions d'une quantité | Schéma en barres |
+| Proportionnalité, pourcentages, vitesses | Tableau ou droite graduée double |
+| Décimaux, relatifs, fractions | Droite graduée |
+| Distributivité, identités remarquables | Rectangle découpé (aires) |
+| Équations | Balance, puis schéma en barres |
+| Fonctions | Tableau de valeurs relié à la courbe |
+| Géométrie, démonstration | Figure codée et cadre *Je sais que / Or / Donc* |
+| Signe, variations | Courbe placée au-dessus du tableau |
+| Probabilités | Arbre ou tableau croisé |
+| Suites | Nuage de points et tableau des premiers termes |
 
-> "Do you have any exit ticket results, diagnostic scores, or notes on where students got stuck — for example, whether they understood the concept but lost the procedure, or seemed confused about what the concept means?"
+**Densité : 1 ou 2 aides imprimées par exercice, jamais plus.** Le lexique et les amorces en tête de
+fiche ne comptent pas, ni les aides données à l'oral. Une seconde aide n'a de sens que si elle est
+d'une autre nature que la première.
 
-This prompt fires *after* the tiered plan is delivered, not before. In math, FA data can change which scaffold type is appropriate (conceptual vs. procedural), not just refine an existing approach — the highest-stakes follow-up of any subject. Even informal teacher observation ("they froze when I showed them the area model") is useful signal for targeting the prerequisite warm-up.
+### R5 — Ce que tout plan contient
+
+- **Un point d'étape et un bilan** : point en cours de séance avec un déclencheur précis, puis bilan
+  avec des critères de tri. « Circuler » ne suffit pas.
+- **Une activité pour ceux qui ont fini**, liée à l'attendu, qui fait produire quelque chose. Écrite
+  pour les élèves dans `shared.anchor_activity` et imprimée sur les trois fiches.
+- **Des groupes souples**, fondés sur ce que montre CETTE séance et revus après le bilan. Jamais des
+  groupes de niveau permanents.
+- **Une erreur à surveiller par groupe**, avec la relance. Partir de
+  `references/erreurs-frequentes-maths.md`.
+
+Les trois fiches se terminent par une question ouverte (« Quelle démarche avez-vous choisie, et
+pourquoi ? »), dans `shared.reflect_prompt`.
+
+Si l'établissement organise des groupes de besoins en 6e ou en 5e, le plan peut servir à répartir le
+travail entre les groupes : même progression, même bilan, aides différentes.
+
+### R6 — Des différences discrètes
+
+**Même situation, mêmes exercices, mêmes nombres ; seules les aides changent.** Les nombres ne
+changent pour le groupe A que si la difficulté mathématique reste entière : ne pas remplacer des
+fractions par des entiers. Ne jamais annoncer aux élèves qu'une aide disparaît.
+
+### R7 — Une aide qui s'efface
+
+| Exercice du groupe A | Aides imprimées |
+|---|:-:|
+| 1 | 2 au plus |
+| 2 | 1 au plus |
+| 3 et suivants | 0 |
+| Bilan | 0 ou 1 |
+
+**L'approfondissement du groupe C** doit demander une pensée nouvelle, au moins l'une de celles-ci :
+généraliser ou démontrer ce que les autres constatent sur un cas ; chercher un contre-exemple ou
+étudier une réciproque ; inventer un problème sous contrainte ; comparer deux méthodes et leur domaine
+de validité ; toucher une idée réelle de la classe suivante. Rejeter « la même chose en plus long ».
+
+### R8 — Cadre et valeurs par défaut
+
+Si rien n'est précisé, poser UNE question : *« Je prévois trois groupes : étayage, attendu,
+approfondissement. Cela vous convient-il ? Et certains élèves ont-ils des besoins ou des aménagements
+à prendre en compte ? »*
+
+Sans réponse : trois groupes, toute la séance y compris le bilan, et sur **les trois fiches** un
+lexique, des amorces de phrases, des consignes courtes et aérées.
+
+**Aménagements courants**, à demander à l'enseignant ou à lire dans ce qu'il fournit :
+
+| Besoin signalé | Ce qui change sur la fiche |
+|---|---|
+| Troubles dys (souvent PAP) | Police sans empattement, 12 à 14 points, interligne large, une consigne par ligne, énoncé et réponse sur la même page, moins d'écriture à produire |
+| Dyscalculie, mémoire de travail | Tables et formulaire autorisés, étapes visibles, données reprises à côté du calcul |
+| Attention | Une tâche par encadré, ordre numéroté, durée indicative |
+| Élève allophone (UPE2A) | Phrases courtes, mots clés illustrés, lexique vers la langue que l'enseignant indique, réponse par schéma ou calcul acceptée |
+| Déficience visuelle | Agrandissement, contraste, figures décrites par le texte |
+| PPS, PPRE, ULIS | Suivre les objectifs et aménagements écrits dans le document de l'élève |
+
+Un aménagement change l'accès à l'exercice, pas ce qu'il évalue. Le PAP, le PPS ou le PPRE priment
+sur ce tableau.
+
+**Après la livraison**, demander : *« Avez-vous des résultats récents, même informels : un bilan, une
+évaluation, les évaluations nationales, l'endroit où ils se sont arrêtés ? »* Savoir si l'obstacle
+est le sens ou la technique peut changer le choix de l'aide.
 
 ---
 
-### Document content — teacher plan (`id: teacher_plan`) — max 3 pages
+## Plan du professeur (`id: teacher_plan`) — 3 pages au plus, environ 1 200 mots
 
-**Length budget: ~1,200 words rendered (the 3-page cap in practice).** Tighten the tier
-sections and overview before touching the closers (Flexible Grouping, Why this works, Next
-Steps) — the most common overrun is a Worksheet tasks line that restates worksheet content
-instead of naming it. **"Why this works (1)" and "Why this works (2)" are required and cannot
-be dropped to meet the length budget — cut tier section prose first.**
+Chaque titre devient une section, dans cet ordre :
 
-The outline below defines the content and order of the teacher plan document's `sections`:
-each `##` heading becomes one section, its body becomes that section's blocks (use
-`from_shared` blocks for the standard, misconceptions, and exit ticket; `labeled` blocks for
-the bold fields).
+1. **En bref** — attendu repris du référentiel, avec sa source (`from_shared: standard`, une seule fois) ; classe, durée,
+   place dans la séquence ; besoins pris en compte.
+2. **Objectif** — le même pour tous.
+3. **Principe de la différenciation** — 3 phrases au plus : la démarche, le prérequis et sa classe, le
+   prolongement et sa classe.
+4. **Les trois groupes** — UN tableau, colonnes *Étayage (groupe A)*, *Attendu (groupe B)*,
+   *Approfondissement (groupe C)*. Lignes :
+   - *S'appuie sur* : A, le prérequis ; C, le prolongement ; B, « — ».
+   - *Aides et prolongements* : fragments, 25 mots au plus par case.
+   - *Relance orale* : une question précise par groupe.
+   - *Exercices de la fiche* : 40 mots au plus, écrit EN DERNIER en relisant la fiche. Nommer chaque
+     tâche imprimée, dans l'ordre, avec son aide (« Ex. 1 (schéma en barres), Ex. 2 (amorce), Ex. 3,
+     bilan, Si vous avez fini, Prendre du recul »). Rien qui ne soit imprimé, rien d'oublié.
+5. **Erreurs à surveiller** — un encadré `teacher-note`, erreur et relance, 2 phrases au plus par
+   groupe.
+6. **Point d'étape et bilan** — le point en cours de séance, avec son déclencheur et la décision à
+   prendre ; le bilan et ses trois critères : *Acquis* / *En bonne voie* / *À reprendre*.
+7. **Pour ceux qui ont fini** — `from_shared: anchor_activity`, et quand la proposer.
+8. **Répartition des élèves** — le signe qui oriente vers chaque groupe ; sur quoi il se fonde (un
+   résultat nommé, ou « Profil par défaut, sans résultats disponibles ») ; *« Les groupes sont revus
+   après le bilan. »*
+9. **Pourquoi ce choix (1)** et **Pourquoi ce choix (2)** — deux choix précis et leur raison. Ces deux
+   sections sont obligatoires, même si la place manque.
+10. **Corrigé** — la réponse de chaque exercice, du prolongement et du bilan.
+11. **Et ensuite** — une suite précise pour chacune des trois piles du bilan.
 
-```markdown
-# Differentiation Plan: [Lesson Title]
+## Fiches élèves (`worksheet_group_a`, `_b`, `_c`) — 2 pages au plus chacune
 
-**Standard:** [verbatim]  **Grade:** [X]  **Duration:** [X min]  **Curriculum:** [IM / General]
-*Learner needs: [If no specific needs were provided: "UDL defaults applied — sentence supports and vocabulary support across all tiers." If learner needs were specified, describe them here instead.]*
-
-## Learning Objective
-[Same objective across all tiers — preserved from source lesson]
-
-## Differentiation Overview
-[1 short paragraph, ≤3 sentences: approach, prerequisite named by code + short gist,
-forward standard named by code + short gist. Never paste full standard text here — the
-target standard is already verbatim in the header. Use KG-returned state standard (preferred when state is known and KG has it), CCSS proxy with reference in footnote, or concept-level fallback.]
-
-## Tier Design
-[ONE `table` block — never three labeled paragraph stacks. Columns: Below (Group A) / At (Group B) / Above (Group C).
-Rows (a cell may be "—" where a field doesn't apply to that tier):
-- **Grounded in** — Below: prerequisite by code + gist (or "CCSS proxy: [code]" / "Prerequisite
-  concept: [description]" per whichever R3 path applied). Above: forward standard by code +
-  gist. At: "—".
-- **Scaffolds / extension** — fragments, ≤25 words per cell: Below scaffolds in play; At
-  supports; Above extension + which R7 quality type it meets.
-- **Conferring move** — one specific prompt per tier.
-- **Worksheet tasks** — ≤40 words per cell, written LAST: read that tier's FINAL worksheet
-  document's blocks top-to-bottom and name every printed task in order — problems by number
-  with their printed scaffolds (e.g. "P1 (tape diagram + frame), P2 (frame), P3"), every
-  tier-only add-on or extension sub-part by its printed heading, exit ticket, "If you finish
-  early" anchor task, Reflect prompt. List items; don't restate their text. Name nothing
-  unprinted — no "on request" supports, no planned organizer the worksheet dropped. Never
-  copy another tier's cell.]
-
-[Then ONE `callout` (note style): misconception watch — pattern + teacher prompt, ≤2
-sentences per tier that needs one. Never bury these in the table or a paragraph.]
-
-## Formative Check
-[Two required elements:
-1. **Mid-lesson checkpoint:** A specific check during work time — name the trigger or artifact (e.g., "After P2, scan whiteboards: if fewer than half show a correct representation, pause and remodel with a tape diagram before P3"). 'Circulate and observe' does not pass.
-2. **Exit ticket with explicit sort criteria:** State what a student must produce or demonstrate to land in each bucket for THIS lesson, e.g.: "Got it — [e.g., solves a parallel problem and explains strategy in a sentence] / Almost there — [e.g., correct answer but no explanation or one step missing] / Needs re-teaching — [e.g., cannot set up the representation independently]." Generic bucket labels without lesson-specific criteria do not pass.]
-
-## Anchor Activity
-[`from_shared: anchor_activity` — the same student-facing task printed on every worksheet — plus one teacher-only line: when to deploy it and why it requires mathematical reasoning]
-
-## Flexible Grouping
-[One bullet per tier, ≤15 words each: the placement signal for that tier.]
-[Then ONE sentence: evidence basis (e.g., "Placed based on prior exit ticket on [standard]"
-or "Default profile applied — no diagnostic data available").]
-*Groups are revisable — revisit after the formative check.*
-
-## Why this works (1)
-[One specific tier design choice + reasoning]
-
-## Why this works (2)
-[A second specific tier design choice + reasoning]
-
-## Next Steps
-**Got it (exit ticket passes):** [connect to forward standard or upcoming lesson]
-**Almost there:** [targeted small-group or conferring move — specific gap to address]
-**Needs re-teaching:** [specific reteach strategy or Tier 2/3 flag if gap is persistent]
+Aucune note pour le professeur. `eyebrow` : `"5e · Mathématiques · [thème]"` ; `title` :
+`"Groupe A — [titre de la séance]"` ; `meta` : `"Nom : ____ Prénom : ____ Classe : ____ Date : ____"`.
 
 ```
-
-### Document content — worksheets (`id: worksheet_group_a` / `worksheet_group_b` / `worksheet_group_c`)
-
-No teacher notes, look-fors, or rationale. All three include: vocabulary glossary + sentence
-frames + the "If you finish early" anchor task + open-ended reflective prompt (rubric O5 —
-UDL across all tiers) — all pulled from `shared` so they are identical across tiers by
-construction. The outline below defines each worksheet document's `sections`:
-
-```markdown
-# [Group A / Group B / Group C] — [Lesson Title]
-
-**Name:** _________________ **Date:** _________
-
-## Vocabulary
-[`from_shared: vocabulary` — the renderer formats the term–meaning pairs itself; never type a pipe-character table into a `text` field]
-
-**You can use these sentence supports:**
-- "I know ____ and ____. The part I don't know is ____."
-- "My strategy was ______ because ______."
-
----
-
-[Problems pulled ONE AT A TIME, each with its scaffold directly above it — per problem N:
-at most ONE scaffold block (Below only, "For Problem N — ...", per R4/R7 fade), then
-`{"type": "from_shared", "key": "tN", "label": "N"} followed by a workspace block`. Problem text identical on all
-three tiers; never re-typed. Work space after each problem is automatic — do not add
-answer boxes for problems.]
-[Tier-only add-ons (e.g. Above "Go further" extension) as their own headed sections]
-
----
-
-## If you finish early
-[`from_shared: anchor_activity` — identical block on all three tiers]
-
-## Reflect
-[`from_shared: reflect_prompt` — identical question on all three tiers]
+"Les mots utiles"            from_shared: vocabulary
+                             from_shared: sentence_frames
+"Exercices"                  pour chaque exercice N :
+                               une aide au plus (groupe A, selon R7), juste au-dessus
+                               {"type": "from_shared", "key": "tN", "label": "N"}
+                               workspace
+"Aller plus loin"            (groupe C) le prolongement, puis workspace
+"Faire le point"             from_shared: exit_ticket, puis workspace
+"Si vous avez fini"          from_shared: anchor_activity, puis workspace
+"Prendre du recul"           from_shared: reflect_prompt, puis workspace
 ```
 
+Le texte des exercices vient toujours de `shared` : il est identique dans les trois fiches et n'est
+jamais recopié à la main.
+
 ---
 
-## Writing differentiation.json — math mapping
+## Écrire differentiation.json — correspondance pour les maths
 
-*Every path writes this into `differentiation.json` (5a); otherwise it decides content and which
-page carries it, never layout.*
-
-- `shared.subject`: `"Mathematics"`
-- `shared.standard_code` / `shared.standard_text`: the CCSS-M standard, verbatim
-- `shared.anchor_task`: the shared problem context / hook
-- `shared.t1`..`tN`: the core problem set shared by ALL tiers, one task per key — faceted {teacher: "the difficulty and what to watch for, as a plain sentence", student: <the problem>}
-- Teacher document: differentiation plan, max 3 pages; worksheets max 2 pages each
-- **Copyright:** do NOT reproduce Illustrative Mathematics (IM) student-facing text verbatim — problem contexts, activity narratives, and cool-down prompts from IM materials must be rewritten as original content.
+- `shared.subject` : `"Mathématiques"` ; `shared.grade` : la classe, à la française (`"5e"`, `"2de"`).
+  Elle règle la place laissée pour écrire.
+- `shared.standard_code` : classe et thème (`"5e · Nombres et calculs"`), jamais un code inventé.
+  `shared.standard_text` : l'attendu repris du référentiel, sans guillemets, suivi de la source (« BO n° … »).
+- `shared.t1`…`tN` : un exercice par clé, `{teacher: <difficulté et ce qu'il faut observer>,
+  student: <énoncé>}`.
+- `shared.exit_ticket`, `shared.anchor_activity`, `shared.reflect_prompt`, `shared.vocabulary`,
+  `shared.sentence_frames`, `shared.misconceptions`.
+- **Refaire chaque calcul** avant d'écrire un corrigé ou un critère de tri.
+- Le moteur Word ne dessine pas de figure géométrique : donner l'exercice par un texte qui fait tracer
+  la figure, ou fournir la figure à part. Ne jamais écrire « la figure ci-dessous » sans figure.
 
 ---
 
 Copyright 2026 Anthropic, PBC · Copyright 2026 Learning Commons · SPDX-License-Identifier: Apache-2.0
+Adapté de la version américaine pour le collège et le lycée français.

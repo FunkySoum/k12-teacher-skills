@@ -13,6 +13,12 @@ this file says the renderer does by itself (sizing answer boxes, ruled lines) is
 The content rules in `references/output.md` and the subject file's "Writing lesson.json" mapping
 apply in full.
 
+**French edition.** The schema is in English; every value a person reads is in French. `grade` is the
+French class (`"5e"`, `"2de"`, `"Terminale spécialité"`) and sizes the writing space.
+`standard_code` holds the class and theme (`"4e · Espace et géométrie"`), never an invented code;
+`standard_text` is the attendu as the référentiel words it (a summary: no quotation marks), plus the BO source. Write numbers in text with a decimal comma; the
+numeric fields of `number_line` stay JSON numbers and are printed with a comma.
+
 ## What the file holds
 
 The JSON holds a `shared` block (content registered once) and a `documents[]` array (each document
@@ -35,13 +41,13 @@ the Word path the render command copies it beside the documents).
 `subject`, `duration`, `standard_code`, `standard_text` (and `curriculum`,
 `prerequisite_standard`, `smps[]` when applicable). Beyond that, register any content that
 appears on more than one page under a key you choose: a problem as `p1`, a source as
-`stamp_act_petition`, a data set as `prices_table`. A key's
+`triangle_abc`, a data set as `prices_table`. A key's
 value can be a string, a single block, a list of blocks, or a faceted object
 `{teacher: …, student: …, stimulus: [blocks]}`. On a **student** page, the `student` facet
 renders first, then any `stimulus` blocks — the task, then what it works on — and nothing else;
 a `student` of `null` means nothing prints there, which is how oral or teacher-led tasks stay
 off the worksheet. On a **teacher** page, any `stimulus` blocks render first, then the teacher
-facet as plain script, then the student facet as one "Students see" line, so the teacher reads their own script and the exact prompt
+facet as plain script, then the student facet as one "Ce que voient les élèves" line, so the teacher reads their own script and the exact prompt
 students will work from. A teacher facet written as a list of strings renders one move per
 line — the glanceable form for any script with more than two moves — and since the student
 text prints right beside it, the script points to it ("read the story in the box aloud")
@@ -58,10 +64,9 @@ Include at minimum:
 - `id: "observation_template"` (`audience: "teacher"`) — how-to-use, look-fors,
   misconceptions, a `fill_table` for student notes, and the exit-ticket sort.
 - `id: "student_materials"` (`audience: "student"`) — **only when students hold a printed
-  page.** A K-2 phonics or oral lesson may have none; a source-heavy lesson may have this AND
-  a separate `id: "source_packet"`. The subject file's *Student page layout* gives the
+  page.** An oral lesson may have none. The subject file's *Student page layout* gives the
   default skeleton; adapt it to the lesson. If the teacher asked for leveled/tiered student
-  materials, label them Group A / B / C (A = below, B = at, C = above grade level) — level
+  materials, label them Groupe A / B / C (A = étayage, B = attendu, C = approfondissement) — level
   wording stays in the teacher-facing documents.
 
 Inside any document, pull registered content with `{"type": "from_shared", "key": "…"}` —
@@ -69,7 +74,8 @@ the same key on two pages renders the same content (faceted by audience). Adding
 `"label": "1"` to a `from_shared` block renders the pulled text as a numbered item on one
 line. Within a single document, pull each key once (a reference table, an exit-ticket
 protocol, a word list appears in one section only). Content that appears on only one page
-can be written inline.
+can be written inline. A `stimulus` holds real blocks: a `from_shared` nested inside a
+`shared` entry is not resolved and prints nothing.
 
 **Schema** — sufficient on its own; do not read any other file for the schema:
 
@@ -121,7 +127,7 @@ content (what a canvas page adds around it is the canvas's business). The brevit
 | `fill_table` | An organizer students write into — observation log, comparison grid, evidence collector. `rows` as a count gives blank rows; `rows` as a list mixes filled and blank — `[["cap","cape"], [], []]` shows a worked first row, then write-in space, and `[["Shell", "", ""]]` gives a labeled row with blank cells students write in (say what goes in the blank — a ✓, yes/no, a word — in the instruction line above). |
 | `number_line` | A drawn number line (`min`, `max`, `ticks`, optional `marks`). `ticks` omitted defaults to 10 evenly spaced segments; `ticks: 0` draws a bare line with only the `min`/`max` end labels and no tick marks, for students to partition themselves. |
 | `source_card` | A primary or secondary source excerpt students read: title/author/date + the excerpt text. |
-| `answer_box` | Writing space after a task. With no `height_pt` it sizes itself to the grade band (K-2 ~200pt, 3-5 ~150pt, 6-8 ~130pt, 9-12 ~115pt). K-5 boxes draw ruled handwriting lines except in math, which defaults to open space; `ruled: true` draws lines at any grade — the surface for answers of composed sentences — and `ruled: false` gives open space for drawing or model-sketching. A task answered in a `fill_table` or on a `number_line` already has its surface. |
+| `answer_box` | Writing space after a task. With no `height_pt` it sizes itself to the class (6e–4e ~130pt, 3e–terminale ~115pt) and is open space; `ruled: true` draws lines — the surface for answers of composed sentences — and `ruled: false` gives open space for drawing or model-sketching. A task answered in a `fill_table` or on a `number_line` already has its surface. |
 | `group` | Keeps a task's prompt, stimulus, supports, and answer box together so a page break never separates them. |
 
 ---
@@ -140,7 +146,7 @@ Read this part on the Word path (`rendering/docx.md`); otherwise skip it.
 - A `callout` marks the few moments a teacher must not miss; a phase reads as plain script with at
   most one or two callouts. Teacher asides (watch-fors, confer prompts) are `labeled` or
   `instructions` blocks.
-- The standard is quoted verbatim once: the target-standard callout, assembled from `shared`.
+- The attendu is stated in full once: the target-standard callout, assembled from `shared`.
 - Number pairs inside a sentence are plain text ("2 → 10, 5 → 25"); a table is always its own block.
 - Print-safety: never markdown pipe tables (use `table`/`data_table`); for number lines use the
   `number_line` block, not a digit string. Anything the teacher displays lives in the lesson plan's

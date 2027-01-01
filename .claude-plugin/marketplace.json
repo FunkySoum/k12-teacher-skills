@@ -10,7 +10,7 @@
     {
       "name": "k12-education",
       "displayName": "K-12 Education",
-      "description": "Skills and MCPs for K-12 Education: standards-aligned lesson plan creation, lesson differentiation, lesson prep, and checks for understanding across math, ELA, science, and social studies.",
+      "description": "Skills pour les professeurs français de collège et lycée : création, différenciation et préparation de séances, vérification des acquis. Mathématiques adaptées aux programmes officiels ; les autres matières suivent encore les programmes américains.",
       "version": "0.12.0",
       "category": "education",
       "source": "./plugin"

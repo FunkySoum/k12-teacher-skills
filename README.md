@@ -1,3 +1,25 @@
+# Skills pour les professeurs français de collège et lycée
+
+Version française, en cours, de [k12-teacher-skills](https://github.com/anthropics/k12-teacher-skills) (Anthropic et Learning Commons, licence Apache 2.0).
+
+| Partie | État |
+| --- | --- |
+| Mathématiques, 6e à terminale (voies générale et technologique) | Adaptées |
+| Français, sciences, histoire-géographie | Pas encore adaptés : `ela.md`, `science.md` et `social_studies.md` suivent toujours les programmes américains |
+| Voie professionnelle, SEGPA | Non couvertes |
+
+**Programmes.** `references/programmes-maths.md` dit quel programme s'applique à chaque classe de 2026 à 2029. Il renvoie à un résumé par classe dans `references/programmes-maths/`. Ce sont des résumés faits à partir des textes publiés, pas le texte officiel : ils sont à relire par un professeur de mathématiques.
+
+**Fichiers en double.** Chaque skill doit fonctionner seul. Reporter donc toute modification :
+- `programmes-maths.md`, `programmes-maths/` et `erreurs-frequentes-maths.md` : dans les trois skills qui les contiennent (création, différenciation, vérification) ;
+- `scripts/` : dans la création et la différenciation.
+
+**Connecteur Learning Commons.** Il ne contient que des programmes américains. Les skills adaptés ne l'utilisent pas.
+
+Le texte d'origine suit.
+
+---
+
 # Agent Skills for K-12 Teachers
 Source code and evaluation framework for the agent skills that are included with [Claude for Teachers](https://claude.com/solutions/teachers). 
 

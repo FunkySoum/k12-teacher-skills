@@ -92,3 +92,5 @@ table.headless td:first-child{font-weight:600}
 
 /* --- large display tables (K-2 word grids, sort cards) ------------------ */
 table.display-large td{font-size:18pt;font-weight:600;text-align:center;padding:10pt 12pt;letter-spacing:0.5pt}
+
+@page{size:A4}

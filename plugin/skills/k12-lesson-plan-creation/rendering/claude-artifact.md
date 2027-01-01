@@ -1,11 +1,14 @@
 # Make the Claude Docs and the Design canvas
 
-Use this when 5b found a **Design** type. One canvas per lesson holds the Design pages as US-Letter
+Use this when 5b found a **Design** type. One canvas per lesson holds the Design pages as A4
 pages the teacher edits in place in Claude and exports as a PDF to print.
 
 `lesson.json` is the content. Everything in a document goes into its Doc or onto its pages, and
 shared wording is used word for word. Its blocks say what a thing is, not how it looks. An answer
 box, for example, just means room to write, so design each block in whatever way serves the page.
+
+Everything printed on a page is in French, with French mathematical notation: decimal comma, « ; »
+between coordinates, [AB], intervals such as [2 ; 5[.
 
 ## Decide what each document becomes
 
@@ -32,11 +35,11 @@ about one.
 
 ## Give every printed page its own artboard
 
-Give each document its own canvas page with a plain name, such as "Lesson plan", "Student materials"
-or "Observation template". Keep all of a document's artboards on its page, and open the canvas on
+Give each document its own canvas page with a plain name, such as « Plan de séance », « Fiche élève »
+or « Grille d'observation ». Keep all of a document's artboards on its page, and open the canvas on
 the first document's page. That way exporting one page's artboards gives exactly that document.
 
-Every printed page is its own fixed US-Letter artboard, 816 × 1056, one artboard per sheet of paper,
+Every printed page is its own fixed A4 artboard, 794 × 1123, one artboard per sheet of paper,
 laid out left to right in reading order. Name each one for its document and page number, like
 `student_materials-p1`, `student_materials-p2`, and use the plain name as its title. Student pages
 and the observation template are always fixed pages, never tall or flowing ones.
@@ -67,7 +70,7 @@ A figure that has to be exact — ticks on the lines, labels that don't collide,
 is drawn by a short Python script you write and run each time, not by hand in HTML. Use matplotlib
 if the sandbox has it (it lays out axes, ticks, labels and charts, and writes both formats:
 `fig.savefig("figure.svg")`, `fig.savefig("figure.png")`); otherwise write plain SVG from the
-standard library. Size the figure in inches (`figsize`, or 96 px per inch in SVG) so it prints at
+standard library. Size the figure at true size (`figsize` takes inches: cm ÷ 2.54; in SVG, 37.8 px per cm) so it prints at
 true size, and put the `<svg>` element on the artboard. A Claude Doc takes an uploaded picture, not
 pasted SVG (an uploaded SVG drops out of its Word and PDF exports), so save a PNG for a Doc. Draw a
 figure once and reuse it wherever it appears.
@@ -79,8 +82,8 @@ hands), labelled shapes (side labels, vertex letters, angle arcs, right-angle ma
 or diagonal), circles (radius, diameter, chord), and angles (two rays, an arc, its measure).
 Anything else is built from lines, polygons, circles, arcs, dots and text.
 
-Draw in black on white so it photocopies. Grid cells are square and at least a quarter inch (−8 to 8
-needs about 4 inches), and a number line students mark runs most of the page's width. A figure
+Draw in black on white so it photocopies. Grid cells are square and at least 0.5 cm, 1 cm when students
+measure on them, and a number line students mark runs most of the page's width. A figure
 students plot or mark on is drawn blank.
 
 ## Keep them printable
@@ -92,23 +95,23 @@ margin. Body text is at least 12 point, and a label on a writing space is the sa
 question it answers.
 
 An answer space is white space under its prompt with nothing drawn around it: no border, however
-faint, no rounded corners, no fill. Size it based on grade — a 2nd grader's answer needs close to
-three inches, a 10th grader's at least an inch and a half.
+faint, no rounded corners, no fill. Size it based on grade — a 6e answer needs about 5 cm, a lycée answer
+at least 4 cm.
 
 A blank within a sentence is writing space for students, not a placeholder: make it as long as the
-words that go there, about 2 inches for one word and the rest of the line for a phrase, longer for
-younger students. Set a height on every row someone writes in: about an inch and a half for a
-student's cell, up to two for the youngest, 1+ inches on the observation grid. A row left to size
+words that go there, about 5 cm for one word and the rest of the line for a phrase, longer for
+younger students. Set a height on every row someone writes in: about 3 cm for a
+student's cell, 2.5 cm or more on the observation grid. A row left to size
 itself around empty cells collapses to almost nothing. The observation grid starts a page of its own
 and its rows share that page.
 
-Handwriting lines go only under full-sentence answers: by default in K–5, and from grade 6 up where
+Handwriting lines go only under full-sentence answers: only where
 `lesson.json` marks the answer box `ruled: true` or the teacher asks for them. Students do their
 math work in open space. But a math task whose answer is a written response follows the regular
 rules for handwriting lines. When drawing lines, ensure they are all the same distance apart.
 
 A number line or other drawing keeps its end labels and marks inside its own box with room to spare
-since whatever touches the edge is cut off. Put Name and Date where students expect them.
+since whatever touches the edge is cut off. Put Nom, Prénom, Classe and Date where students expect them.
 
 Tiers, translations or an extra printable go on their own page of the same canvas as another series
 of artboards.
@@ -117,7 +120,7 @@ Draw cut-outs at true size.
 
 Put nothing on a page that only works on a screen.
 
-A graphic the teacher projects goes instead on its own Design canvas page, "Teacher figures"
+A graphic the teacher projects goes instead on its own Design canvas page, « Figures à projeter »
 
 ## Write the Claude Docs
 
@@ -138,7 +141,7 @@ Read the Docs and artboards back and compare them with `lesson.json`. The studen
 the same tasks as the plan: the same number of tasks, with the same numbers, reading level and level
 of thinking. Everything a student page uses should be named in the plan's materials list and in the
 phase that uses it. The exit ticket should read the same everywhere it appears. A figure or number
-line the plan talks about is there to see, in the Doc or on the Teacher figures page. Nothing
+line the plan talks about is there to see, in the Doc or on the « Figures à projeter » page. Nothing
 students read or use belongs on a page unless it's in the file, decoration aside. If you added
 something while designing, put it in `lesson.json` and the plan first. Fix any mismatch.
 

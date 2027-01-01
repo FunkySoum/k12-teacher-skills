@@ -1,56 +1,47 @@
 {
   "shared": {
-    "subject": "Mathematics",
-    "grade": "Grade 4",
-    "standard_code": "4.NF.B.3.d",
-    "standard_text": "Solve word problems involving addition and subtraction of fractions referring to the same whole and having like denominators, e.g., by using visual fraction models and equations to represent the problem.",
+    "subject": "Mathématiques",
+    "grade": "5e",
+    "standard_code": "5e · Nombres et calculs",
+    "standard_text": "Additionner et soustraire des fractions de dénominateurs quelconques, et résoudre des problèmes. (Résumé du programme, arrêté du 18 février 2026, BO n° 10 du 5 mars 2026.)",
     "t1": {
-      "teacher": "Core task — watch for adding denominators (3/8 + 2/8 = 5/16).",
-      "student": "Maria's family ate 3/8 of a veggie pizza and 2/8 of the same pizza later. How much of the pizza did they eat in all?"
+      "teacher": "Problème central. Repérer 3/4 + 2/3 = 5/7.",
+      "student": "Pour un goûter, Inès verse 3/4 L de jus d'orange et 2/3 L de jus d'ananas dans une carafe. Quelle quantité de jus y a-t-il en tout ? La carafe contient 1,5 L : est-ce que cela déborde ?"
     },
     "t2": {
-      "teacher": "Stretch task — subtraction from the combined amount; expect tape-diagram or equation strategies.",
-      "student": "After eating, 1/8 of the pizza fell on the floor. How much pizza is left to share?"
+      "teacher": "Soustraction à partir du résultat de l'exercice 1.",
+      "student": "Les élèves boivent 5/6 L de ce mélange. Quelle quantité reste-t-il dans la carafe ?"
     },
     "exit_ticket": {
-      "teacher": "Sort responses: *Got it* — correct with a convincing picture or equation; *Almost there* — right answer, shaky justification; *Needs re-teaching* — added denominators.",
-      "student": "Jon says 4/6 + 1/6 = 5/12. Is he right? Use a picture or equation to prove your answer."
+      "teacher": "*Acquis* : montre que 3/7 est impossible et trouve 9/10. *En bonne voie* : met au même dénominateur avec une erreur de calcul. *À reprendre* : additionne les dénominateurs ou donne raison à Nora.",
+      "student": "Nora écrit : 1/2 + 2/5 = 3/7. 1) Comparer 3/7 et 1/2. Pourquoi est-on sûr que Nora se trompe ? 2) Calculer 1/2 + 2/5."
     },
     "vocabulary": {
       "type": "table",
       "rows": [
         [
-          "denominator",
-          "The bottom number of a fraction — how many equal parts the whole is split into."
+          "Dénominateur",
+          "Le nombre du bas : en combien de parts égales l'unité est partagée."
         ],
         [
-          "like denominators",
-          "Fractions whose wholes are split into the same number of parts."
+          "Dénominateur commun",
+          "Un même dénominateur pour deux fractions, obtenu avec des fractions égales."
         ]
       ]
     },
     "sentence_frames": {
       "type": "labeled",
-      "label": "Finish these sentences",
-      "text": "I know ____________ and ____________. The part I don't know is ____________.\nMy strategy was ____________ because ____________."
+      "label": "Pour rédiger",
+      "text": "Un dénominateur commun à ______ et ______ est ______, car ____________.\nMon résultat est vraisemblable, car ____________."
     },
     "misconceptions": {
-      "type": "table",
-      "headers": [
-        "What students do",
-        "Why it happens",
-        "Teacher move"
-      ],
-      "rows": [
-        [
-          "Adds denominators as well as numerators (3/8 + 2/8 = 5/16)",
-          "Treats numerator and denominator as separate whole numbers",
-          "Return to the tape diagram: how many eighths in all?"
-        ]
-      ]
+      "type": "callout",
+      "kind": "teacher-note",
+      "label": "Dans chaque groupe",
+      "text": "**A** : additionne aussi les dénominateurs ; demander si 5/7 peut être plus petit que 3/4. **B** : change le dénominateur sans changer le numérateur ; faire vérifier l'égalité des fractions. **C** : généralise à partir d'un seul exemple ; demander un deuxième essai."
     },
-    "anchor_activity": "Finished early? Choose one problem from this page and prove your answer a second way, using a tape diagram. Then write one new question about the pizza whose answer is more than one whole, and solve it.",
-    "reflect_prompt": "What strategy did you use and why?"
+    "anchor_activity": "Écrire un problème dont la réponse est 7/10 et qui utilise deux fractions de dénominateurs différents. Le résoudre, puis l'échanger avec un camarade.",
+    "reflect_prompt": "Pourquoi faut-il le même dénominateur pour additionner deux fractions ? Expliquer à un élève absent."
   },
   "theme": {
     "primary": "#0E7A4D"
@@ -59,30 +50,98 @@
     {
       "id": "teacher_plan",
       "audience": "teacher",
-      "eyebrow": "Grade 4 Mathematics · Differentiation Plan",
-      "title": "Adding Fractions with Like Denominators — Differentiation Plan",
-      "meta": "4.NF.B.3.d · 60 minutes · Below (Group A) / At (Group B) / Above (Group C)",
+      "eyebrow": "5e · Mathématiques · Différenciation",
+      "title": "Additionner des fractions de dénominateurs différents",
+      "meta": "5e · 55 minutes · Groupes A (étayage), B (attendu), C (approfondissement)",
       "sections": [
         {
-          "heading": "Overview",
+          "heading": "En bref",
           "blocks": [
             {
               "type": "from_shared",
               "key": "standard"
             },
             {
+              "type": "labeled",
+              "label": "Besoins pris en compte",
+              "text": "Aucun besoin particulier n'a été indiqué. Les fiches contiennent des aides utiles à tous."
+            }
+          ]
+        },
+        {
+          "heading": "Objectif",
+          "blocks": [
+            {
               "type": "paragraph",
-              "text": "All three tiers work the same pizza context with the same core problems. Only the supports differ."
-            },
+              "text": "Additionner et soustraire deux fractions en choisissant un dénominateur commun, et contrôler le résultat par un ordre de grandeur."
+            }
+          ]
+        },
+        {
+          "heading": "Principe de la différenciation",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Les trois groupes résolvent les mêmes exercices ; seules les aides changent. Le groupe A s'appuie sur les égalités de fractions de 6e. Le groupe C prépare le calcul littéral sur les fractions, poursuivi en 4e."
+            }
+          ]
+        },
+        {
+          "heading": "Les trois groupes",
+          "blocks": [
+            {
+              "type": "table",
+              "headers": [
+                "",
+                "Étayage (groupe A)",
+                "Attendu (groupe B)",
+                "Approfondissement (groupe C)"
+              ],
+              "rows": [
+                [
+                  "S'appuie sur",
+                  "6e : établir des égalités de fractions",
+                  "—",
+                  "4e : produit de fractions, preuve par le calcul littéral"
+                ],
+                [
+                  "Aides et prolongements",
+                  "Droite graduée en douzièmes et égalités à compléter, à l'exercice 1 seulement",
+                  "Amorces de phrases",
+                  "Régularité à trouver sur des différences de fractions"
+                ],
+                [
+                  "Relance orale",
+                  "« Combien de douzièmes dans 3/4 ? »",
+                  "« Pourquoi 12 convient-il ? »",
+                  "« Ta règle marche-t-elle pour 1/10 − 1/11 ? »"
+                ],
+                [
+                  "Exercices de la fiche",
+                  "Ex. 1 (droite graduée, égalités), Ex. 2, bilan, Si vous avez fini, Prendre du recul",
+                  "Ex. 1, Ex. 2, bilan, Si vous avez fini, Prendre du recul",
+                  "Ex. 1, Ex. 2, Aller plus loin, bilan, Si vous avez fini, Prendre du recul"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Erreurs à surveiller",
+          "blocks": [
             {
               "type": "from_shared",
-              "key": "t1",
-              "label": "1"
-            },
+              "key": "misconceptions"
+            }
+          ]
+        },
+        {
+          "heading": "Point d'étape et bilan",
+          "blocks": [
             {
-              "type": "from_shared",
-              "key": "t2",
-              "label": "2"
+              "type": "labeled",
+              "label": "Point d'étape",
+              "text": "Après l'exercice 1, main levée sur le dénominateur choisi. Si plus d'un tiers de la classe a additionné les dénominateurs, revenir ensemble à la droite graduée."
             },
             {
               "type": "from_shared",
@@ -91,93 +150,7 @@
           ]
         },
         {
-          "heading": "Flexible grouping",
-          "blocks": [
-            {
-              "type": "labeled",
-              "label": "Basis",
-              "text": "Default profile applied — no diagnostic data available. If you have a recent fractions exit ticket or work sample, place students from that instead."
-            },
-            {
-              "type": "labeled",
-              "label": "Revisable",
-              "text": "Tier placement holds for this lesson only. Regroup on today's exit ticket: a Below student who solves Problem 2 unaided moves up; anyone who adds the denominators works with the Below supports tomorrow."
-            }
-          ]
-        },
-        {
-          "heading": "Below tier (Group A)",
-          "blocks": [
-            {
-              "type": "labeled",
-              "label": "Grounded in prerequisite",
-              "text": "3.NF.A.1 — Understand a fraction 1/b as the quantity formed by 1 part when a whole is partitioned into b equal parts."
-            },
-            {
-              "type": "from_shared",
-              "key": "misconceptions"
-            },
-            {
-              "type": "labeled",
-              "label": "Worksheet tasks",
-              "text": "P1 (shaded-diagram entry task + know/need table), P2, exit ticket, 'If you finish early' anchor task, Reflect prompt."
-            }
-          ]
-        },
-        {
-          "heading": "At tier (Group B)",
-          "blocks": [
-            {
-              "type": "labeled",
-              "label": "Worksheet tasks",
-              "text": "P1, P2, exit ticket, 'If you finish early' anchor task, Reflect prompt."
-            }
-          ]
-        },
-        {
-          "heading": "Above tier (Group C)",
-          "blocks": [
-            {
-              "type": "labeled",
-              "label": "Worksheet tasks",
-              "text": "P1, P2, 'Go further' extension (write-your-own problem + error-explanation problem), exit ticket, 'If you finish early' anchor task, Reflect prompt."
-            }
-          ]
-        },
-        {
-          "heading": "Why this works (1)",
-          "blocks": [
-            {
-              "type": "paragraph",
-              "text": "The Below tier keeps both grade-level problems and adds a shaded-diagram entry and a know/need table before Problem 1 only. Students act on the model before the symbols, so the standard's full demand stays while the entry cost drops — and the scaffold fades by Problem 2."
-            }
-          ]
-        },
-        {
-          "heading": "Why this works (2)",
-          "blocks": [
-            {
-              "type": "paragraph",
-              "text": "The Above extension asks students to write and critique problems rather than compute more of them. Authoring a sum-greater-than-one story and explaining a wrong answer deepen 4.NF.B.3.d instead of moving past it, and both reuse the shared pizza context so tiers stay comparable."
-            }
-          ]
-        },
-        {
-          "heading": "Formative check",
-          "blocks": [
-            {
-              "type": "paragraph",
-              "text": "Collect the exit ticket from every tier and sort into three piles: correct with a matching model; adds the denominators; miscounts the shaded parts."
-            },
-            {
-              "type": "labeled",
-              "label": "Next day",
-              "text": "Denominator pile re-enters through the shaded diagram; miscount pile recounts a partitioned model with you; correct pile starts on the anchor task."
-            }
-          ]
-        },
-        {
-          "heading": "Anchor activity",
+          "heading": "Pour ceux qui ont fini",
           "blocks": [
             {
               "type": "from_shared",
@@ -185,8 +158,62 @@
             },
             {
               "type": "labeled",
-              "label": "Deployment",
-              "text": "Printed on all three worksheets. Deploy after the exit ticket; standard-aligned because proving with a tape diagram and generating a sum-greater-than-one problem both exercise 4.NF.B.3.d."
+              "label": "Quand la proposer",
+              "text": "Après le bilan, dans les trois groupes."
+            }
+          ]
+        },
+        {
+          "heading": "Répartition des élèves",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Profil par défaut, sans résultats disponibles. Groupe A : hésite à compléter 3/4 = ?/12. Groupe B : réussit les égalités de fractions. Groupe C : additionne déjà des fractions dont un dénominateur est multiple de l'autre. Les groupes sont revus après le bilan."
+            }
+          ]
+        },
+        {
+          "heading": "Pourquoi ce choix (1)",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Le groupe A garde les dénominateurs 4, 3 et 6, sans cas simplifié. L'aide porte sur les égalités de fractions et disparaît dès l'exercice 2."
+            }
+          ]
+        },
+        {
+          "heading": "Pourquoi ce choix (2)",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Le groupe C cherche une régularité au lieu de faire plus de calculs. Il utilise la même technique que les autres, sur des fractions qu'il choisit."
+            }
+          ]
+        },
+        {
+          "heading": "Corrigé",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "**Ex. 1** : 3/4 + 2/3 = 9/12 + 8/12 = 17/12 L. 1,5 L = 18/12 L : la carafe ne déborde pas.",
+                "**Ex. 2** : 17/12 − 5/6 = 17/12 − 10/12 = 7/12 L.",
+                "**Aller plus loin** : 1/6, 1/12, 1/20, puis 1/30. Le dénominateur est le produit des deux dénominateurs. Exemple d'écriture : 7/12 = 1/3 + 1/4.",
+                "**Bilan** : 3/7 est plus petit que 1/2, or on ajoute 2/5 à 1/2 : la somme dépasse 1/2. 1/2 + 2/5 = 5/10 + 4/10 = 9/10."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Et ensuite",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "*Acquis* : problèmes à plusieurs étapes, avec des fractions et des nombres relatifs.",
+                "*En bonne voie* : deux calculs courts par jour en questions flash.",
+                "*À reprendre* : égalités de fractions sur droite graduée, avec le professeur."
+              ]
             }
           ]
         }
@@ -195,22 +222,17 @@
     {
       "id": "worksheet_group_a",
       "audience": "student",
-      "eyebrow": "Grade 4 Mathematics · 4.NF.B.3.d",
-      "title": "Group A — Pizza Fractions",
-      "meta": "Name: ____________________    Date: ____________",
+      "eyebrow": "5e · Mathématiques · Nombres et calculs",
+      "title": "Groupe A — Additionner des fractions",
+      "meta": "Nom : ______________   Prénom : ______________   Classe : ______   Date : __________",
       "sections": [
         {
-          "heading": "Vocabulary",
+          "heading": "Les mots utiles",
           "blocks": [
             {
               "type": "from_shared",
               "key": "vocabulary"
-            }
-          ]
-        },
-        {
-          "heading": "Sentence supports",
-          "blocks": [
+            },
             {
               "type": "from_shared",
               "key": "sentence_frames"
@@ -218,26 +240,24 @@
           ]
         },
         {
-          "heading": "Problems",
+          "heading": "Exercices",
           "blocks": [
             {
               "type": "labeled",
-              "label": "For Problem 1 — try it with the diagram",
-              "text": "The pizza below is cut into 8 equal slices. Shade the slices Maria's family ate first, then shade the slices they ate later in a different way."
+              "label": "Pour l'exercice 1",
+              "text": "Chaque unité est partagée en 12 parts égales. Placer 3/4 et 2/3, puis compléter : 3/4 = ____ /12 et 2/3 = ____ /12."
             },
             {
-              "type": "table",
-              "headers": [
-                "What I know",
-                "What I need to find"
-              ],
-              "rows": [
-                [
-                  "",
-                  ""
-                ]
-              ],
-              "empty_row_height_pt": 108
+              "type": "number_line",
+              "min": 0,
+              "max": 2,
+              "ticks": 24,
+              "marks": [
+                {
+                  "value": 1,
+                  "label": "1"
+                }
+              ]
             },
             {
               "type": "from_shared",
@@ -246,7 +266,7 @@
             },
             {
               "type": "workspace",
-              "size": "large"
+              "height_pt": 120
             },
             {
               "type": "from_shared",
@@ -255,7 +275,29 @@
             },
             {
               "type": "workspace",
-              "size": "large"
+              "height_pt": 110
+            }
+          ]
+        },
+        {
+          "heading": "Faire le point",
+          "blocks": [
+            {
+              "type": "from_shared",
+              "key": "exit_ticket"
+            },
+            {
+              "type": "workspace",
+              "height_pt": 110
+            }
+          ]
+        },
+        {
+          "heading": "Si vous avez fini",
+          "blocks": [
+            {
+              "type": "from_shared",
+              "key": "anchor_activity"
             },
             {
               "type": "workspace",
@@ -264,37 +306,7 @@
           ]
         },
         {
-          "heading": "Show what you know",
-          "blocks": [
-            {
-              "type": "from_shared",
-              "key": "exit_ticket"
-            },
-            {
-              "type": "workspace",
-              "size": "large"
-            },
-            {
-              "type": "workspace",
-              "height_pt": 90
-            }
-          ]
-        },
-        {
-          "heading": "If you finish early",
-          "blocks": [
-            {
-              "type": "from_shared",
-              "key": "anchor_activity"
-            },
-            {
-              "type": "workspace",
-              "height_pt": 90
-            }
-          ]
-        },
-        {
-          "heading": "Reflect",
+          "heading": "Prendre du recul",
           "blocks": [
             {
               "type": "from_shared",
@@ -311,22 +323,17 @@
     {
       "id": "worksheet_group_b",
       "audience": "student",
-      "eyebrow": "Grade 4 Mathematics · 4.NF.B.3.d",
-      "title": "Group B — Pizza Fractions",
-      "meta": "Name: ____________________    Date: ____________",
+      "eyebrow": "5e · Mathématiques · Nombres et calculs",
+      "title": "Groupe B — Additionner des fractions",
+      "meta": "Nom : ______________   Prénom : ______________   Classe : ______   Date : __________",
       "sections": [
         {
-          "heading": "Vocabulary",
+          "heading": "Les mots utiles",
           "blocks": [
             {
               "type": "from_shared",
               "key": "vocabulary"
-            }
-          ]
-        },
-        {
-          "heading": "Sentence supports",
-          "blocks": [
+            },
             {
               "type": "from_shared",
               "key": "sentence_frames"
@@ -334,7 +341,7 @@
           ]
         },
         {
-          "heading": "Problems",
+          "heading": "Exercices",
           "blocks": [
             {
               "type": "from_shared",
@@ -343,7 +350,7 @@
             },
             {
               "type": "workspace",
-              "size": "large"
+              "height_pt": 120
             },
             {
               "type": "from_shared",
@@ -352,16 +359,12 @@
             },
             {
               "type": "workspace",
-              "size": "large"
-            },
-            {
-              "type": "workspace",
-              "height_pt": 100
+              "height_pt": 110
             }
           ]
         },
         {
-          "heading": "Show what you know",
+          "heading": "Faire le point",
           "blocks": [
             {
               "type": "from_shared",
@@ -369,16 +372,12 @@
             },
             {
               "type": "workspace",
-              "size": "large"
-            },
-            {
-              "type": "workspace",
-              "height_pt": 90
+              "height_pt": 110
             }
           ]
         },
         {
-          "heading": "If you finish early",
+          "heading": "Si vous avez fini",
           "blocks": [
             {
               "type": "from_shared",
@@ -386,12 +385,12 @@
             },
             {
               "type": "workspace",
-              "height_pt": 90
+              "height_pt": 80
             }
           ]
         },
         {
-          "heading": "Reflect",
+          "heading": "Prendre du recul",
           "blocks": [
             {
               "type": "from_shared",
@@ -408,22 +407,17 @@
     {
       "id": "worksheet_group_c",
       "audience": "student",
-      "eyebrow": "Grade 4 Mathematics · 4.NF.B.3.d",
-      "title": "Group C — Pizza Fractions",
-      "meta": "Name: ____________________    Date: ____________",
+      "eyebrow": "5e · Mathématiques · Nombres et calculs",
+      "title": "Groupe C — Additionner des fractions",
+      "meta": "Nom : ______________   Prénom : ______________   Classe : ______   Date : __________",
       "sections": [
         {
-          "heading": "Vocabulary",
+          "heading": "Les mots utiles",
           "blocks": [
             {
               "type": "from_shared",
               "key": "vocabulary"
-            }
-          ]
-        },
-        {
-          "heading": "Sentence supports",
-          "blocks": [
+            },
             {
               "type": "from_shared",
               "key": "sentence_frames"
@@ -431,7 +425,7 @@
           ]
         },
         {
-          "heading": "Problems",
+          "heading": "Exercices",
           "blocks": [
             {
               "type": "from_shared",
@@ -440,7 +434,7 @@
             },
             {
               "type": "workspace",
-              "size": "large"
+              "height_pt": 120
             },
             {
               "type": "from_shared",
@@ -449,20 +443,29 @@
             },
             {
               "type": "workspace",
-              "size": "large"
-            },
-            {
-              "type": "workspace",
-              "height_pt": 100
+              "height_pt": 110
             }
           ]
         },
         {
-          "heading": "Go further",
+          "heading": "Aller plus loin",
           "blocks": [
             {
               "type": "paragraph",
-              "text": "Write your own fraction story problem where the answer is 7/8. Then write a second one where someone could make the mistake of adding the denominators — and explain how you would help them see the error."
+              "text": "1) Calculer 1/2 − 1/3, puis 1/3 − 1/4, puis 1/4 − 1/5. Prévoir le résultat de 1/5 − 1/6, puis vérifier. Quelle règle semble se dégager ? 2) Écrire 7/12 comme la somme de deux fractions de numérateur 1."
+            },
+            {
+              "type": "workspace",
+              "height_pt": 130
+            }
+          ]
+        },
+        {
+          "heading": "Faire le point",
+          "blocks": [
+            {
+              "type": "from_shared",
+              "key": "exit_ticket"
             },
             {
               "type": "workspace",
@@ -471,24 +474,7 @@
           ]
         },
         {
-          "heading": "Show what you know",
-          "blocks": [
-            {
-              "type": "from_shared",
-              "key": "exit_ticket"
-            },
-            {
-              "type": "workspace",
-              "size": "large"
-            },
-            {
-              "type": "workspace",
-              "height_pt": 90
-            }
-          ]
-        },
-        {
-          "heading": "If you finish early",
+          "heading": "Si vous avez fini",
           "blocks": [
             {
               "type": "from_shared",
@@ -496,12 +482,12 @@
             },
             {
               "type": "workspace",
-              "height_pt": 90
+              "height_pt": 80
             }
           ]
         },
         {
-          "heading": "Reflect",
+          "heading": "Prendre du recul",
           "blocks": [
             {
               "type": "from_shared",

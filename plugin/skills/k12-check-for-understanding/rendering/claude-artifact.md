@@ -7,6 +7,8 @@ and the teacher guide becomes a Claude Doc.
 figure's description may say, the guide's sections, and no provenance. Its file names, styles and
 HTML templates are only for the file path.
 
+Everything on the slides and in the guide is in French, with French mathematical notation.
+
 ## The deck
 
 Create it from the Slides type with the topic as its title, then follow the Slides type's own

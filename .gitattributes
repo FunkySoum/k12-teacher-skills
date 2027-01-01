@@ -1,0 +1,2 @@
+# Un script shell récupéré avec des fins de ligne Windows (CRLF) ne s'exécute pas.
+*.sh text eol=lf

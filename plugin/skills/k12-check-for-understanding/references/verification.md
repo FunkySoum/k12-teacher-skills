@@ -13,6 +13,10 @@ If a subagent is available, hand it only the student handout — no key, no guid
 ask it to answer each item and report every choice it can defend; a fresh reader cannot rationalize
 toward the answer you meant.
 
+**French edition.** The documents are in French, so read them back as a French pupil would. Check the
+notation too: « positif » includes zero, and a decimal comma beside a list separator is ambiguous, so
+separate numbers with « ; ».
+
 ---
 
 ## Gate A — exactly one defensible answer
@@ -37,7 +41,7 @@ Four recurring sources of a second defensible answer, worth checking directly:
 
 - **Factor order is a convention, not a fact** — `a × b` and `b × a` are the same number, so both are
   defensible unless the stem says which factor names the group count.
-- **Equivalent forms are one answer** — `1/2`, `0.5`, `2/4`, `50%` wearing four hats; two among the
+- **Equivalent forms are one answer** — `1/2`, `0,5`, `2/4`, `50 %` wearing four hats; two among the
   options means two correct answers.
 - **A right verdict reached by invalid reasoning** — where choices are whole statements (*"No,
   because…"*), several can carry the correct verdict and differ only in justification, which works

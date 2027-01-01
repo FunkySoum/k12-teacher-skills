@@ -34,7 +34,7 @@ from lesson_common import (  # noqa: E402
     DEFAULT_THEME, Theme, CALLOUT_KINDS,
     btype as _btype, resolve_callout_kind as _resolve_callout_kind,
     answer_profile, expand_document, build_header, preamble_blocks, coerce_marks, item_text,
-    workspace_height, normalize_text, label_text, label_sep, table_row_height,
+    workspace_height, normalize_text, label_text, label_sep, table_row_height, fr_num,
     coerce_headers, coerce_rows,
 )
 
@@ -253,14 +253,14 @@ def render_block(blk: dict, theme: Theme) -> str:
         tick_html = "".join(
             f"<span class=\"nl-tick\" style=\"left:{(i/ticks)*100:.2f}%"
             + (";border-left:none" if is_blank else "") + "\">"
-            f"<span class=\"nl-lab\">{md(lo if i == 0 else hi if i == ticks else '')}</span></span>"
+            f"<span class=\"nl-lab\">{md(fr_num(lo) if i == 0 else fr_num(hi) if i == ticks else '')}</span></span>"
             for i in range(ticks + 1))
         mark_html = "".join(
             f"<span class=\"nl-mark\" style=\"left:{((v-lo_f)/span)*100:.2f}%\"></span>"
             + (f"<span class=\"nl-mlab\" style=\"left:{((v-lo_f)/span)*100:.2f}%\">{md(lab)}</span>" if lab else "")
             for v, lab in marks)
-        mark_desc = "; ".join(f"{lab or v} at {v}" for v, lab in marks)
-        alt = f"number line from {lo} to {hi}" + (f", marked: {mark_desc}" if marks else "")
+        mark_desc = "; ".join(f"{lab or fr_num(v)} en {fr_num(v)}" for v, lab in marks)
+        alt = f"droite graduée de {fr_num(lo)} à {fr_num(hi)}" + (f", points repérés : {mark_desc}" if marks else "")
         return (f"<div class=\"numberline\" role=\"img\" aria-label=\"{escape(alt, quote=True)}\">"
                 f"<div class=\"nl-bar\">{tick_html}{mark_html}</div></div>")
     # NEVER dump raw JSON into the page — a printed worksheet with {"type": ...} on it is a
@@ -328,8 +328,8 @@ def render(data: dict) -> str:
     if data.get("footer_note"):
         out.append(f"<div class=\"footer\">{md(data['footer_note'])}</div>")
 
-    title = escape(str(data.get("title", "Lesson Plan")), quote=True)
-    return ("<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>" + title
+    title = escape(str(data.get("title", "Plan de séance")), quote=True)
+    return ("<!DOCTYPE html><html lang=\"fr\"><head><meta charset=\"utf-8\"><title>" + title
             + "</title><style>" + css(theme) + "</style></head><body><main class=\"page\">"
             + "".join(out) + "</main></body></html>")
 

@@ -4,18 +4,21 @@ Read in full before writing (SKILL.md, Step 5).
 
 ---
 
+**French edition.** These rules are in English; everything in both files is in French, with French
+mathematical notation. The labels in the templates below are final wording: keep them.
+
 ## The two documents
 
 Every check produces **two separate self-contained `.html` files** — never one combined file, never
 markdown.
 
-- **`cfu_[topic-slug]_student.html`** — printable, distributable as-is: item prompts and answer
+- **`verification_[topic-slug]_eleve.html`** — printable, distributable as-is: item prompts and answer
   choices (or response space for CR), a name/date line, nothing else. No meta block, no
   correct-answer marker, no source label, no next-step language.
-- **`cfu_[topic-slug]_teacher.html`** — meta block, focus and progression callouts, each item
+- **`verification_[topic-slug]_professeur.html`** — meta block, focus and progression callouts, each item
   repeated in full, the correct answer, the interpretation guide, the what-to-look-for summary.
 
-`[topic-slug]` is a few lowercase hyphenated words: `equivalent-fractions`. **Item text is identical
+`[topic-slug]` is a few lowercase hyphenated words: `fractions-egales`. **Item text is identical
 across the two files** — same prompts, choices, and order, figures included. Write it once and reuse
 it — that is what makes the handout safe to hand over unredacted.
 
@@ -24,7 +27,7 @@ it — that is what makes the handout safe to hand over unredacted.
 ## Writing the files
 
 Write both **into `$OUTPUT_DIR`** — `mkdir -p "$OUTPUT_DIR"`, then
-`"$OUTPUT_DIR"/cfu_equivalent-fractions_student.html` and the matching `_teacher.html`. That is where
+`"$OUTPUT_DIR"/verification_fractions-egales_eleve.html` and the matching `_professeur.html`. That is where
 this runtime delivers from; a file written only to `/tmp` never reaches the teacher. Then list it and
 confirm both are present and non-trivial. With no `$OUTPUT_DIR`, present both
 documents inline in your reply, clearly separated. Both render standalone: styles inline in a
@@ -95,6 +98,7 @@ body{max-width:700px}
 .name-line span{display:inline-block;border-bottom:1px solid #767676;min-width:220px;margin-left:6px}
 .item{margin:32px 0;page-break-inside:avoid}
 .response-line{border-bottom:1px solid #767676;height:32px;margin:8px 0}
+@page{size:A4}
 @media print{body{margin:0;padding:0 12px}}
 ```
 
@@ -126,19 +130,19 @@ tr.correct-row td{background:#f0f7f0}
 
 ## Student-facing template
 
-`<!DOCTYPE html>`, `<html lang="en">`, a head carrying `<meta charset="UTF-8">`, the viewport meta,
-`<title>CFU: [Topic]</title>`, and `<style>` with the base + student rules. Then:
+`<!DOCTYPE html>`, `<html lang="fr">`, a head carrying `<meta charset="UTF-8">`, the viewport meta,
+`<title>[Notion]</title>`, and `<style>` with the base + student rules. Then:
 
 ```html
 <body>
 <main>
 
-<h1>[Topic/Concept]</h1>
-<div class="name-line">Name: <span>&nbsp;</span> &nbsp;&nbsp; Date: <span>&nbsp;</span></div>
+<h1>[Notion]</h1>
+<div class="name-line">Nom, prénom : <span>&nbsp;</span> &nbsp;&nbsp; Classe : <span style="min-width:70px">&nbsp;</span> &nbsp;&nbsp; Date : <span style="min-width:110px">&nbsp;</span></div>
 
 <!-- Repeat per item. Prompt and choices only — nothing else. -->
 <div class="item">
-  <div class="item-number">Item 1</div>
+  <div class="item-number">Question 1</div>
   <div class="item-prompt">
     [Prompt text — identical to the teacher file. Where the answer turns on a property only the
     figure shows, this names that property.]
@@ -171,49 +175,49 @@ subject. *"Students can locate a non-unit fraction on a number line by counting 
 equal parts (denominator)…"* is a teacher's note; *"Reveal whether a student can coordinate both
 parts of locating…"* describes the design of the check.
 
-Same shell, with `<title>CFU: [Topic] — Teacher Guide</title>` and the base + teacher rules.
+Same shell, with `<title>[Notion] — Guide du professeur</title>` and the base + teacher rules.
 
 ```html
 <body>
 <main>
 
-<h1>CFU: [Topic/Concept] — Teacher Guide</h1>
+<h1>[Notion] — Guide du professeur</h1>
 
 <div class="meta">
   <!-- One label/value span pair per row, these six in this order. Contents per references/math.md. -->
-  <span class="meta-label">Standard</span>
-  <span class="meta-value">[CCSS code] — [verbatim standard language from the retrieval]</span>
-  <span class="meta-label">Grade</span>
-  <span class="meta-value">[Grade]</span>
-  <span class="meta-label">Rigor</span>
-  <span class="meta-value">[Conceptual / Procedural / Application / Mixed]</span>
-  <span class="meta-label">Learning goal</span>
-  <span class="meta-value">[Two sentences, one thought each, under about 30 words. First: what a student who has this can do — "Students can …", scoped to the confirmed focus. Second: how that shows up in these items. Not "students understand [standard]".]</span>
-  <span class="meta-label">Prerequisite standards</span>
-  <span class="meta-value">[1–3 codes, each with a short gist]</span>
-  <span class="meta-label">Leads to</span>
-  <span class="meta-value">[1–2 codes]</span>
+  <span class="meta-label">Attendu</span>
+  <span class="meta-value">[Classe · thème] — [attendu repris du référentiel] ([source officielle])</span>
+  <span class="meta-label">Classe</span>
+  <span class="meta-value">[Classe]</span>
+  <span class="meta-label">Type</span>
+  <span class="meta-value">[Sens / Technique / Raisonnement / Modélisation]</span>
+  <span class="meta-label">Objectif</span>
+  <span class="meta-value">[Two sentences, one thought each, under about 30 words. First: what a student who has this can do — "Les élèves savent …", scoped to the confirmed focus. Second: how that shows up in these items. Not "les élèves comprennent [attendu]".]</span>
+  <span class="meta-label">Prérequis</span>
+  <span class="meta-value">[1 à 3 prérequis, chacun avec sa classe]</span>
+  <span class="meta-label">Prépare</span>
+  <span class="meta-value">[1 ou 2 notions, avec leur classe]</span>
 </div>
 
 <div class="lc-focus">
-  <strong>Focus</strong>
+  <strong>Idée visée</strong>
   [Three or four short sentences, students as the subject, one thought each: what students do in a teacher's words; the constraints the confirmed focus carries (number range, denominator set, operation, representational form) in a sentence of their own; why this focus now. A fact about the mathematics, not how it was settled.]
 </div>
 
 <div class="progression-ctx">
-  <strong>Progression &amp; coherence context</strong>
+  <strong>Place dans la progression</strong>
   [2–3 sentences: what prerequisite understanding this assumes, what makes this standard's demand distinctive at this grade, and how that decides whether a response routes prior-grade or on-grade.]
 </div>
 
 <!-- Repeat per item -->
 <div class="item">
   <!-- the same item-number / item-prompt / figure / choices markup as the student file, verbatim -->
-  <h2>Correct answer &amp; interpretation guide</h2>
-  <div class="correct-answer">✓ Correct answer: [Answer]</div>
+  <h2>Réponse et interprétation</h2>
+  <div class="correct-answer">✓ Bonne réponse : [réponse]</div>
 
   <table>
     <thead>
-      <tr><th scope="col" style="width:22%">Response</th><th scope="col" style="width:40%">What it suggests</th><th scope="col">Suggested next step</th></tr>
+      <tr><th scope="col" style="width:22%">Réponse</th><th scope="col" style="width:40%">Ce qu'elle révèle</th><th scope="col">Suite proposée</th></tr>
     </thead>
     <tbody>
       <tr class="correct-row">
@@ -223,12 +227,12 @@ Same shell, with `<title>CFU: [Topic] — Teacher Guide</title>` and the base + 
       </tr>
       <tr>
         <td>A. [Distractor]</td>
-        <td>[What the student did, observably] — prerequisite gap: [prior-grade content not yet secure]</td>
-        <td>[The specific prior standard code and the sub-skill to revisit]</td>
+        <td>[What the student did, observably] — prérequis à reprendre : [prior-grade content not yet secure]</td>
+        <td>[Le prérequis nommé avec sa classe, et l'activité pour le reprendre]</td>
       </tr>
       <tr>
         <td>B. [Distractor]</td>
-        <td>[What the student did, observably] — on-grade confusion: [which part of this demand]</td>
+        <td>[What the student did, observably] — notion du jour à préciser : [which part of this demand]</td>
         <td>[Sub-skill or representation — distinct from every other row]</td>
       </tr>
       <!-- One row per remaining choice, same shape -->
@@ -237,7 +241,7 @@ Same shell, with `<title>CFU: [Topic] — Teacher Guide</title>` and the base + 
 </div>
 
 <div class="look-for">
-  <strong>What to look for across responses</strong>
+  <strong>Lire les réponses de la classe</strong>
   [2–3 sentences, grounded in the coherence map: whether a shared pattern points to one prior-grade gap those students can all be routed to, versus scattered on-grade confusions each needing different handling. Asset-based.]
 </div>
 

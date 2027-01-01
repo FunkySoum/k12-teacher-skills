@@ -24,13 +24,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from lesson_common import (  # noqa: E402
     Theme, CALLOUT_KINDS, FILL_IN_CHARS, btype as _btype,
     resolve_callout_kind, answer_profile, build_header, expand_document, coerce_marks,
-    md_tokens, workspace_height, label_text, label_sep, table_row_height, preamble_blocks, item_text,
+    md_tokens, workspace_height, label_text, label_sep, table_row_height, preamble_blocks, item_text, fr_num,
     coerce_headers, coerce_rows,
 )
 
 try:
     from docx import Document
-    from docx.shared import Pt, RGBColor, Inches
+    from docx.shared import Mm, Pt, RGBColor, Inches
     from docx.enum.text import WD_TAB_ALIGNMENT, WD_BREAK, WD_ALIGN_PARAGRAPH
     from docx.enum.table import WD_ROW_HEIGHT_RULE
     from docx.oxml.ns import qn
@@ -55,6 +55,13 @@ def setup_styles(doc, theme: Theme):
     body = float(theme.raw.get("body_size", 10.5))
     s = doc.styles
     s["Normal"].font.name = "Helvetica"
+    # Proofing language, so Word spell-checks the documents in French.
+    lang = OxmlElement("w:lang")
+    lang.set(qn("w:val"), "fr-FR")
+    r_pr = s["Normal"].element.get_or_add_rPr()
+    for old in r_pr.findall(qn("w:lang")):
+        r_pr.remove(old)
+    r_pr.append(lang)
     s["Normal"].font.size = Pt(body)
     # Pin Normal to the html stylesheet's 8pt-after; otherwise Word's template
     # default of 10pt-after leaks into every plain paragraph.
@@ -525,15 +532,30 @@ def _emit_number_line(doc, blk, theme):
         mark_row = tbl.rows[0]
         if single_segment:
             mark_row.cells[0].merge(mark_row.cells[1])
+        used = set()
         for v, lab in marks:
-            seg = 0 if single_segment else min(ticks - 1, max(0, int(round((v - lo_f) / span * ticks))))
-            p = mark_row.cells[seg].paragraphs[0]
+            centered = True
+            if single_segment:
+                cell = mark_row.cells[0]
+            else:
+                # Tick k is the boundary between cells k-1 and k: merge those two and center
+                # the mark over it. When a neighbouring mark already took one of them, start
+                # the mark at the tick instead.
+                k = min(ticks - 1, max(1, int(round((v - lo_f) / span * ticks))))
+                if k - 1 in used or k in used:
+                    cell, centered = mark_row.cells[k], False
+                    used.add(k)
+                else:
+                    cell = mark_row.cells[k - 1].merge(mark_row.cells[k])
+                    used.update((k - 1, k))
+            p = cell.paragraphs[0]
             if lab:
                 r_lab = p.add_run(str(lab) + " ")
                 r_lab.bold = True
                 r_lab.font.size = Pt(8.5)
             p.add_run("▼").bold = True
-            p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            p.alignment = (WD_ALIGN_PARAGRAPH.CENTER if centered
+                           else WD_ALIGN_PARAGRAPH.LEFT)
             p.paragraph_format.space_after = Pt(0)
         r = 1
     # The line row: bottom borders draw the bar, left/right borders draw the end
@@ -555,10 +577,10 @@ def _emit_number_line(doc, blk, theme):
     # distinct grid cells, even for a single segment (see `cols` above).
     labels = tbl.rows[r + 1]
     lp = labels.cells[0].paragraphs[0]
-    add_md(lp, str(lo))
+    add_md(lp, fr_num(lo))
     lp.paragraph_format.space_after = Pt(0)
     rp = labels.cells[cols - 1].paragraphs[0]
-    add_md(rp, str(hi))
+    add_md(rp, fr_num(hi))
     rp.alignment = WD_ALIGN_PARAGRAPH.RIGHT
     rp.paragraph_format.space_after = Pt(0)
     doc.add_paragraph(style="LC Spacer")
@@ -614,6 +636,7 @@ def render(data: dict, out_path: str) -> int:
 
     doc = Document()
     for s in doc.sections:
+        s.page_width, s.page_height = Mm(210), Mm(297)  # A4
         s.left_margin = s.right_margin = Inches(0.7)
         s.top_margin = s.bottom_margin = Inches(0.6)
     theme.content_width = _content_width(doc)

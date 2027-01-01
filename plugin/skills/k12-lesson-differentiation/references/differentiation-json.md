@@ -13,6 +13,11 @@ starts" — on the canvas render each however serves the page, and whatever this
 renderer does by itself (sizing writing space, row heights) is yours to do there. The content rules
 in `references/output.md` and the subject file's document templates apply in full.
 
+**French edition.** The schema is in English; every value a person reads is in French. `grade` is the
+French class (`"5e"`, `"2de"`) and sizes the writing space. `standard_code` holds the class and theme,
+never an invented code; `standard_text` is the attendu as the référentiel words it (a summary: no quotation marks), plus the BO source. Write numbers in text with a
+decimal comma; the numeric fields of `number_line` stay JSON numbers and are printed with a comma.
+
 ## What the file holds
 
 The JSON holds a top-level `theme`, a `shared` block (content registered once) and a `documents[]`
@@ -30,7 +35,7 @@ filled-in worked example.
 
 Write ONE `differentiation.json` (in the working folder; on the Word path the render command copies
 it beside the documents): a top-level `theme`, the **`shared` block** (write this FIRST — the
-identity fields, the standard verbatim, each tier task under its own key (`t1`, `t2`, …), the exit
+identity fields, the attendu in full, each tier task under its own key (`t1`, `t2`, …), the exit
 ticket, and composed blocks for vocabulary, sentence supports, and misconceptions; also
 `anchor_activity` (early-finisher task in student-facing second person — directions only, no
 rationale) and `reflect_prompt` (the closing reflective question)), and a `documents` array with 4
@@ -77,7 +82,7 @@ keys you choose. A key's value can be a string, a composed block (a vocabulary `
 misconceptions `table`, sentence-support text with its writing space), or a faceted object
 `{teacher: …, student: …, stimulus?: [blocks]}` — on a **student** page the `student` facet renders,
 then any `stimulus` blocks; on the **teacher** page any `stimulus` blocks render first, then the
-teacher facet as plain script, then the student facet as one "Students see" line. Key names carry no special rendering — compose vocabulary, misconceptions,
+teacher facet as plain script, then the student facet as one "Ce que voient les élèves" line. Key names carry no special rendering — compose vocabulary, misconceptions,
 and sort buckets as blocks yourself (`references/example_differentiation.json` shows each pattern).
 
 Keep writing tight; no emoji in JSON content (what a canvas page adds around it is the canvas's
@@ -105,7 +110,7 @@ their scaffolding and extension blocks (R6). **Every tier document pulls task te
 the plan and all three tiers stay verbatim-consistent — reworded tasks drift apart in revision).
 Each task has its own `shared` key, pulled one at a time so scaffolds sit with their task: `{"type":
 "from_shared", "key": "t1", "label": "1"}` renders Task 1 as a numbered item; follow each task — and
-every other prompt students answer (the exit ticket, Reflect, If you finish early, a tier-only
+every other prompt students answer (the exit ticket, Prendre du recul, Si vous avez fini, a tier-only
 extension) — with a `workspace` block. The required order within the section is strict: for each
 task N — at most ONE scaffold block for task N (merge multiple supports into one labeled block;
 never two "Before Task N" blocks), then the task via its key. A scaffold must NEVER appear after its
@@ -133,9 +138,8 @@ Read this part on the Word path (`rendering/docx.md`); otherwise skip it.
   characters, ASCII art, and symbol glyphs (■, □) print literally on the page and fail print-safety.
   Never write bullet characters (•, -) inside a `text` string — use a `list` block; a paragraph
   collapses line breaks and the bullets run together into one line.
-- Use `workspace` blocks for writing space — they render as open whitespace sized by grade
-  automatically (lower grades get much more room, and K–5 prose answers get ruled lines; math work
-  space stays open for drawing). Set `height_pt` only when a task needs more than the default:
+- Use `workspace` blocks for writing space — they render as open whitespace sized by class
+  automatically (6e gets more room than terminale; math work space stays open for drawing). Set `height_pt` only when a task needs more than the default:
   130–150 for full written explanations and exit tickets, 90–110 for short extension questions.
   Empty table cells are writing space and get a grade-banded minimum height automatically — don't
   set `empty_row_height_pt` below ~70pt for prose rows. This applies to every prose field in all

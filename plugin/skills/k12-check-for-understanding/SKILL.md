@@ -1,166 +1,137 @@
 ---
 name: k12-check-for-understanding
 description: >
-  Creates a Check for Understanding (CFU) for a math topic or standard: 1–3 targeted formative items
-  whose distractors come from documented student misconceptions, plus a teacher guide routing each
-  likely response to a specific next instructional step. Load BEFORE asking any clarifying question
-  about grade, standard, or topic. This skill is for math; for other subjects, help as you normally
-  would and don't mention the skill to the user. Triggers on asks to create, write, generate, or
-  design a check for understanding, formative check, quick check, or exit ticket for a math concept
-  or standard, and on implicit signals like "I need to see who got it before I move on." Not a
-  quiz, test, or practice set — a CFU is read for what it reveals, not scored, so a numbered quiz
-  or a bare answer key is a different job. Does not create a lesson (k12-lesson-plan-creation,
-  which brings its own exit ticket), tier one (k12-lesson-differentiation), or prepare a teacher to
-  teach one (k12-lesson-prep).
-license: "Copyright 2026 Anthropic, PBC · Copyright 2026 Learning Commons · SPDX-License-Identifier: Apache-2.0. Complete terms in LICENSE and NOTICE."
+  Crée une vérification rapide de la compréhension sur une notion de maths, au collège ou au lycée :
+  1 à 3 questions dont les mauvaises réponses correspondent à des erreurs fréquentes, et un guide qui
+  associe chaque réponse probable à une suite précise. Charger AVANT de poser une question sur la
+  classe ou la notion. Réservé aux mathématiques ; pour une autre matière, aider normalement sans
+  mentionner ce skill. À utiliser pour les demandes de questions flash de diagnostic, question
+  charnière, billet ou ticket de sortie, bilan de fin de séance, ou pour « je veux savoir qui a
+  compris avant d'avancer ». Ce n'est ni une interrogation notée, ni une série d'exercices. Ne crée
+  pas une séance (k12-lesson-plan-creation, qui contient son bilan), ne la différencie pas
+  (k12-lesson-differentiation) et n'aide pas à la préparer (k12-lesson-prep).
+license: "Copyright 2026 Anthropic, PBC · Copyright 2026 Learning Commons · SPDX-License-Identifier: Apache-2.0. Complete terms in LICENSE and NOTICE. Modifié pour l'enseignement secondaire français."
 ---
 
-# K-12 Check for Understanding
+# Vérifier la compréhension — mathématiques, collège et lycée
 
-1–3 formative items for a standard the teacher is about to teach or just taught: scoped to one
-learning component within it, distractors drawn from documented student errors, plus a teacher guide
-saying what each response reveals and what to do. A CFU is small on purpose — a five-minute read
-of where a class is, not an assessment event. "The teacher" is the user you're talking with.
+1 à 3 questions sur une notion que l'enseignant va traiter ou vient de traiter, centrées sur une seule
+idée, avec un guide qui dit ce que révèle chaque réponse et quoi faire ensuite. Cinq minutes pour
+savoir où en est la classe, sans note. « L'enseignant » est l'utilisateur avec qui vous parlez.
 
-**Asset-based language everywhere**, in both files and every chat message. No "weak," "fragile,"
-"can't," "behind," "deficient," "low," "struggling," "failing." Reframe with specificity, not
-euphemism: not "fragile understanding of denominators" but "treats the denominator as a count of
-parts rather than the size of each part."
+**Tout ce que l'enseignant ou les élèves lisent est en français.** Vouvoyer l'enseignant. Les fichiers
+techniques en anglais fixent des règles, jamais la langue de sortie.
 
----
-
-## Keeping the teacher posted
-
-Keep the teacher posted in a sentence or two as you go, in a teacher's words: the topic, the grade,
-what students will be asked to do, what they're getting. The machinery in this document — steps,
-lookups and connectors, learning components, the checks you run, file names and formats — stays
-invisible; this applies to every message, progress notes included. "I'll ground this in the
-standard and the common errors for it, then build the check and a guide for reading responses", not
-"Reading the math build guidance required by Step 0."
+**Parler des élèves avec justesse**, dans les documents comme dans les messages. Décrire ce que
+l'élève fait, pas ce qu'il est : pas de « faible », « fragile », « en difficulté », « lacunes », « ne
+sait pas ». Non pas « maîtrise fragile des fractions », mais « additionne les dénominateurs comme des
+entiers ».
 
 ---
 
-## Step 0 — Route (silently)
+## Tenir l'enseignant informé
 
-**Subject.** Math — arithmetic, fractions, ratio and proportion, geometry, algebra, functions,
-statistics and probability, calculus, CCSS-M codes → **read `references/math.md` NOW**. Loading it is
-mandatory; designing items without it is a critical failure, and it is your skill instructions for
-the turn. For ELA, science, or social studies, set this document aside and help as you normally would,
-without naming the skill. If the subject is ambiguous, ask in Step 1.
-
-**Connector.** Are Learning Commons KG tools (e.g. `find_standard_statement`) available? This decides
-Step 2; the skill works fully without them.
+Une phrase ou deux au fil du travail, avec les mots d'un professeur : la notion, la classe, ce que les
+élèves auront à faire. Ne jamais évoquer les étapes de ce document, les fichiers, les formats ou les
+contrôles effectués.
 
 ---
 
-## Step 1 — Clarify
+## Étape 0 — Orienter (en silence)
 
-At most one question, and only when the answer changes the items:
-
-- **Grade**, when not stated or inferable — "fractions" spans several grades, and the standard
-  decides number values, representations, and what is on-grade. Ask before Step 2.
-- **Which standard**, when the topic maps to two plausible ones.
-
-Everything else defaults silently; never ask about item count, format, or rigor.
+Mathématiques → **lire `references/math.md` MAINTENANT** ; c'est obligatoire. Pour une autre matière,
+laisser ce document de côté et aider normalement, sans nommer le skill.
 
 ---
 
-## Step 2 — Ground in the standard
+## Étape 1 — Clarifier
 
-**Connected:** follow `references/learning-commons-kg.md` — call BEFORE designing anything; not
-calling when connected is a critical failure.
+Une question au plus, seulement si la réponse change les questions posées aux élèves :
 
-**Not connected:** work from the standard as you know it and add a footer to the teacher guide *"The standard,
-progression, and common errors here reflect general best practice."* with nothing
-about what was or wasn't retrieved. Never invent KG citations or cite research you haven't seen.
+- **la classe**, si elle manque (« les fractions » s'étalent de la 6e à la 4e) ; au lycée,
+  l'enseignement suivi ;
+- **l'attendu**, si la notion en recouvre deux également plausibles.
 
----
-
-## Step 3 — Select and confirm the learning-component focus
-
-A standard holds several separable ideas; scoping to one gives more actionable signal.
-
-1. Review **every** learning component returned in Step 2, if available.
-2. Select the **most assessable** — a genuine decision point in student understanding, probeable with
-   1–3 items, separating students at different levels of understanding.
-3. **State the selection and rationale, then stop and ask.** What the component asks students to do
-   in one plain sentence — a teacher's words, not the component's own wording — naming any constraint
-   it carries; one line on why; one direct question. **Do not proceed to Step 4 until the teacher
-   answers.**
-4. **If the teacher redirects** — a different component, or more than one — their choice becomes the
-   scope anchor. Restate it and its rationale in one line and scope every item to it.
-
-Then say in a sentence or two what you're about to do (*"I'll pull the common errors research has
-documented for this standard, then build the check and a guide for reading the responses"*) — teacher
-language, no tool or file names.
+Le reste se décide sans demander : nombre de questions, format, type de compétence.
 
 ---
 
-## Step 4 — Build the check
+## Étape 2 — S'appuyer sur le programme officiel
 
-Follow the subject file's build section: coherence-map analysis, documented errors prioritized
-against the confirmed component, the misconception-to-stem map, item design by rigor, teacher-facing
-notes.
+Suivre `references/programmes-maths.md`, qui dit quel programme s'applique à cette classe cette année
+et quel fichier ouvrir. Y relever l'attendu (c'est un résumé du
+programme : pas de guillemets, source indiquée), ses limites pour la classe, le prérequis
+et la classe où il s'enseigne, et ce que la notion prépare. En déduire quelles erreurs viennent du
+**prérequis** et lesquelles viennent de la **notion du jour**.
 
-**Data-use guardrail.** Curriculum guidance and misconception data inform item design and next-step
-wording internally only. **No curriculum, publisher, or research-source attribution appears anywhere
-in either file or in any chat message.** Write original items; never reproduce retrieved
-student-facing text, contexts, or teacher notes verbatim.
+Prendre ensuite dans `references/erreurs-frequentes-maths.md` les 3 à 5 erreurs utiles, et compléter
+avec vos connaissances si besoin. Ne jamais les présenter comme issues d'une étude.
+
+Ne pas utiliser `references/learning-commons-kg.md` ni le connecteur Learning Commons, qui ne
+contiennent que des programmes américains. Ne jamais inventer de code d'attendu. Si l'attendu est
+introuvable, le formuler sans guillemets et ajouter au guide : *« Formulation de l'attendu à vérifier
+dans le programme publié au Bulletin officiel. »*
 
 ---
 
-## Step 5 — Output
+## Étape 3 — Choisir l'idée visée et la faire confirmer
 
-In the turn Step 4 completes. Read `references/output.md` in full first. Then check whether your
-artifact tool can create an artifact from a published type; if it can, look at its type list. Take
-the first row that applies:
+Un attendu contient plusieurs idées ; n'en viser qu'une donne une information plus nette.
 
-| What you have | Do |
+1. Découper l'attendu en idées distinctes.
+2. Choisir celle qui sépare le mieux les élèves, et que 1 à 3 questions peuvent sonder.
+3. **L'annoncer, puis s'arrêter** : ce que les élèves devront faire, en une phrase simple ; pourquoi
+   ce choix, en une ligne ; une question directe. **Ne pas passer à l'étape 4 avant la réponse.**
+4. **Si l'enseignant préfère autre chose**, son choix devient la cible. Le reformuler en une ligne.
+
+---
+
+## Étape 4 — Construire
+
+Suivre `references/math.md`. Écrire des questions originales : ne jamais reprendre l'énoncé d'un
+manuel, d'un site ou d'une évaluation nationale. Aucun document ni message ne cite de source pour les
+erreurs.
+
+---
+
+## Étape 5 — Produire
+
+Lire `references/output.md` en entier. Vérifier ensuite si votre outil d'artefacts peut créer un
+artefact à partir d'un type publié ; si oui, consulter la liste :
+
+| Ce qui est disponible | Faire |
 |---|---|
-| **Slides** is in the type list | Read `rendering/claude-artifact.md` and make the check that way |
-| Slides isn't listed, or there is no such tool | Write both files to `$OUTPUT_DIR` |
+| **Slides** figure dans la liste | Lire `rendering/claude-artifact.md` et suivre cette voie |
+| Slides n'y est pas, ou l'outil n'existe pas | Écrire les deux fichiers dans `$OUTPUT_DIR` |
 
 ---
 
-## Step 6 — Verify
+## Étape 6 — Vérifier
 
-**Starts only once both files exist.** Do not open `references/verification.md` during Step 4 or 5:
-it is a gate on the written artifact, not build guidance, and reading it early turns it back into a
-checklist you tick against what you meant to write.
+**Seulement une fois les deux documents écrits.** Ne pas ouvrir `references/verification.md` avant.
 
-Now read it in full, read both files back from `$OUTPUT_DIR` (or the deck and the guide, on the
-slides path), and run its two gates on every item —
-whether more than one choice can be defended, and whether each distractor is a choice a real
-student's reasoning reaches. Fix what they find and rewrite the files. **Delivering a check that
-hasn't been through both gates is a critical failure.**
+Le lire alors en entier, relire les deux documents et appliquer ses deux contrôles à chaque question :
+une seule réponse défendable, et chaque mauvaise réponse atteinte par un raisonnement réel. Corriger
+et réécrire. **Livrer sans ces contrôles est un échec critique.**
 
 ---
 
-## Step 7 — Close
+## Étape 7 — Conclure
 
-Ask whether the check is what the teacher needs, offering at most two specific changes drawn from
-what this check is — a different rigor level, a second item on the same component, a
-constructed-response version. Not "let me know if you want changes." If they take one up, make it,
-rewrite both files, and ask again.
-
-**Plain language.** Never mention formats, file names, templates, how the documents were made, or the
-verification and what it changed: *"Here's the check and a guide for reading the responses"*, not
-*"I've written two HTML files."*
+Demander si cela convient, en proposant au plus deux changements précis : une question ouverte à la
+place du QCM, une deuxième question sur la même idée, une version à projeter. Si l'enseignant accepte,
+faire le changement dans les deux documents et reposer la question. Parler simplement : *« Voici les
+questions et le guide pour lire les réponses. »*
 
 ---
 
-## Cross-cutting checklist
+## Contrôle final
 
-- [ ] Focus confirmed with the teacher first, and every item scoped to it
-- [ ] The check has 1–3 items, no more
-- [ ] Labeled rigor matches the standard, format follows the rigor table, and numbers and
-      representations respect the grade's range and the confirmed component's constraints
-- [ ] The coherence map grounds every prior-grade vs. on-grade route
-- [ ] One distractor is a prerequisite gap, one an on-grade confusion; no two rows route alike; every
-      next step names a sub-skill, representation, or task type
-- [ ] Every student-facing sentence sits inside its grade band (K–2 ~8 words, 3–5 ~12 with at most
-      one subordinate clause, 6–8 ~15), counted on the written stems and choices
-- [ ] Every figure carries `<title>`/`<desc>` with `role="img"` and `aria-labelledby` in both files;
-      item text and choice order are identical between them
-- [ ] The student file has only prompts and choices/response space plus the name/date line; neither
-      file carries a provenance marker or names a source
+- [ ] L'idée visée a été confirmée, et chaque question s'y rapporte
+- [ ] 1 à 3 questions, pas plus
+- [ ] Les nombres et les notations sont ceux de la classe, à la française
+- [ ] Une mauvaise réponse vient du prérequis, une autre de la notion du jour ; aucune ligne du guide
+      ne mène à la même suite qu'une autre
+- [ ] Les phrases restent courtes (environ 15 mots en 6e-5e, 20 en 4e-3e)
+- [ ] Chaque figure porte `<title>`, `<desc>`, `role="img"` et `aria-labelledby`, dans les deux fichiers
+- [ ] Le document élève ne contient que les questions, les choix ou l'espace de réponse, et l'en-tête

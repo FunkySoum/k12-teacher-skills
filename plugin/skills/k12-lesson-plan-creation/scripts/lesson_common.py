@@ -25,8 +25,9 @@ _PIPE_LINE = re.compile(r"[^|\n]*\|[^|\n]+\|")            # a line with >=2 pipe
 _SEP_LINE = re.compile(r"^\s*\|?[\s:|\-]+\|?\s*$")        # |---|:---| separator row
 UNKNOWN_SYMBOL = "■"
 _UNKNOWN_DEFINED = re.compile(
-    r"(use|using|write|stands for|symbol|means)[^.]{0,50}■"
-    r"|■[^.]{0,50}(for the|stands for|means|is the|if you need)", re.IGNORECASE)
+    r"(use|using|write|stands for|symbol|means|symbole|écri[st]|représente)[^.]{0,50}■"
+    r"|■[^.]{0,50}(for the|stands for|means|is the|if you need|représente|désigne|remplace)",
+    re.IGNORECASE)
 
 
 def _parse_pipe_rows(lines: list[str]) -> list[list[str]]:
@@ -282,7 +283,7 @@ def _faceted(val: dict, audience: str) -> list[dict]:
     student facet renders nothing (so oral/teacher-led tasks leave no trace).
 
     Teacher pages: stimulus + teacher facet as plain script, then the
-    student facet as ONE quoted "Students see" line — the teacher reads their own script and
+    student facet as ONE quoted "Ce que voient les élèves" line — the teacher reads their own script and
     the exact prompt students will work from, the way a printed teacher edition shows both.
     Neither facet is a callout: callouts are reserved for the few moments a teacher must not
     miss, and a page where every task is boxed highlights nothing."""
@@ -303,7 +304,7 @@ def _faceted(val: dict, audience: str) -> list[dict]:
             out.extend(t_blocks)
     s = _facet_text(val.get("student"))
     if s:
-        out.append({"type": "labeled", "label": "Students see", "text": s})
+        out.append({"type": "labeled", "label": "Ce que voient les élèves", "text": s})
     else:
         out.extend(_as_blocks(val.get("student")))
     return out
@@ -325,7 +326,7 @@ def expand_from_shared(key: str, shared: dict, audience: str = "teacher",
         if not (shared.get("standard_text") or shared.get("standard_code")):
             return []
         return [{"type": "callout", "kind": "special",
-                 "label": f"{shared.get('standard_code', '')} — Target standard".strip(" —"),
+                 "label": f"{shared.get('standard_code', '')} — Attendu du programme".strip(" —"),
                  "text": shared.get("standard_text", "")}]
 
     val = shared.get(key)
@@ -460,7 +461,7 @@ def expand_document(data: dict, audience: str = "teacher") -> dict:
             if UNKNOWN_SYMBOL in _doc_text([s]):
                 s.setdefault("blocks", []).append(
                     {"type": "paragraph",
-                     "text": "*The symbol ■ stands for the unknown number.*"})
+                     "text": "*Le symbole ■ représente le nombre inconnu.*"})
                 break
     return doc
 
@@ -544,9 +545,36 @@ def meta_text(meta) -> str:
     return str(meta) if meta else ""
 
 
+# French class names count DOWN (6e, 5e, 4e, 3e, 2de, 1re, Terminale), so a digit read at face
+# value would give a 3e pupil the writing lines of an 8-year-old. Each pattern maps a class to
+# its number of school years (CP = 1 ... 6e = 6 ... Terminale = 12).
+_FRENCH_CLASSES = [(re.compile(p, re.IGNORECASE), n) for p, n in (
+    (r"\b(?:terminales?|term|tle|tg|tstmg|tsti2d)\b", 12),
+    (r"\b(?:premières?|1\s?(?:res?|ères?))\b", 11),
+    (r"\b(?:secondes?|2\s?(?:n?des?))\b", 10),
+    (r"\b(?:troisièmes?|3\s?(?:e|è|[èe]mes?))\b", 9),
+    (r"\b(?:quatrièmes?|4\s?(?:e|è|[èe]mes?))\b", 8),
+    (r"\b(?:cinquièmes?|5\s?(?:e|è|[èe]mes?))\b", 7),
+    (r"\b(?:sixièmes?|6\s?(?:e|è|[èe]mes?))\b", 6),
+    (r"\bcm2\b", 5), (r"\bcm1\b", 4), (r"\bce2\b", 3), (r"\bce1\b", 2), (r"\bcp\b", 1),
+)]
+
+
+def french_class_number(text) -> int | None:
+    """School year of the first French class named in `text` ("5e" -> 7), or None."""
+    hits = [(m.start(), n) for rx, n in _FRENCH_CLASSES if (m := rx.search(str(text or "")))]
+    return min(hits)[1] if hits else None
+
+
 def grade_number(data: dict):
-    """Best-effort grade parse: 0 for K, 1-12, or None."""
+    """Best-effort grade parse: school year (6e -> 6, 3e -> 9, Terminale -> 12), or None.
+    US-style grades ("Grade 6") still parse, for the subjects not yet adapted to France."""
     shared = data.get("shared") or {}
+    for src in (data.get("grade"), shared.get("grade") if isinstance(shared, dict) else None,
+                data.get("eyebrow"), meta_text(data.get("meta"))):
+        n = french_class_number(src)
+        if n is not None:
+            return n
     for src in (data.get("grade"), shared.get("grade") if isinstance(shared, dict) else None):
         s = str(src or "").strip().lower()
         if not s:
@@ -648,7 +676,7 @@ def workspace_height(blk: dict, theme: Theme) -> float:
 def label_text(blk: dict) -> str:
     """Normalized label string — strips a trailing colon so renderers can add their own
     consistently without doubling it."""
-    return str(blk.get("label", "")).rstrip(":")
+    return str(blk.get("label", "")).rstrip(": \u00a0")
 
 
 def label_sep(label: str) -> str:
@@ -658,7 +686,15 @@ def label_sep(label: str) -> str:
     s = label.strip()
     if s.endswith("."):
         return ""
-    return "." if re.fullmatch(r"\d+[a-z]?", s, re.IGNORECASE) else ":"
+    # French typography: a no-break space before the colon.
+    return "." if re.fullmatch(r"\d+[a-z]?", s, re.IGNORECASE) else "\u00a0:"
+
+
+def fr_num(x) -> str:
+    """A number as a French page prints it: 0.5 -> "0,5", -2 -> "−2"; other text unchanged."""
+    if isinstance(x, bool) or not isinstance(x, (int, float)):
+        return str(x)
+    return f"{x:g}".replace(".", ",").replace("-", "\u2212")
 
 
 def normalize_text(text) -> str:
@@ -756,14 +792,14 @@ def preamble_blocks(data: dict) -> list[dict]:
     and the first section. Shared by both formats so the preamble can never drift."""
     blocks: list[dict] = []
     if data.get("standard_text"):
-        label = f"{data.get('standard_code', '')} — Target standard".strip(" —")
+        label = f"{data.get('standard_code', '')} — Attendu du programme".strip(" —")
         blocks.append({"type": "callout", "kind": "special", "label": label,
                        "text": data["standard_text"]})
     if data.get("prerequisite_standard"):
-        blocks.append({"type": "labeled", "label": "Builds on",
+        blocks.append({"type": "labeled", "label": "S'appuie sur",
                        "text": data["prerequisite_standard"]})
     if data.get("smps"):
-        blocks.append({"type": "labeled", "label": "Mathematical practices",
+        blocks.append({"type": "labeled", "label": "Compétences mathématiques",
                        "text": "; ".join(data["smps"])})
     return blocks
 
@@ -775,10 +811,10 @@ def build_header(data: dict) -> dict:
         bits = [data.get("standard_code"), data.get("grade"), data.get("duration"),
                 data.get("curriculum")]
         if data.get("materials"):
-            bits.append("Materials: " + ", ".join(data["materials"]))
+            bits.append("Matériel : " + ", ".join(data["materials"]))
         meta = " · ".join(str(b) for b in bits if b)
     name_line = ""
-    if meta and data.get("audience") == "student" and re.search(r"name\s*:", meta, re.I):
+    if meta and data.get("audience") == "student" and re.search(r"\b(name|nom|prénom)\s*:", meta, re.I):
         name_line, meta = meta, ""
-    return {"eyebrow": data.get("eyebrow", ""), "title": data.get("title", "Lesson Plan"),
+    return {"eyebrow": data.get("eyebrow", ""), "title": data.get("title", "Plan de séance"),
             "meta": meta, "name_line": name_line}
