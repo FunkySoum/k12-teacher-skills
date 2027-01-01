@@ -16,31 +16,31 @@ Version française, en cours, de [k12-teacher-skills](https://github.com/anthrop
 
 **Connecteur Learning Commons.** Il ne contient que des programmes américains. Les skills adaptés ne l'utilisent pas.
 
-Le texte d'origine suit.
+La suite est la traduction du README d'origine. Elle décrit le projet américain.
 
 ---
 
-# Agent Skills for K-12 Teachers
-Source code and evaluation framework for the agent skills that are included with [Claude for Teachers](https://claude.com/solutions/teachers). 
+# Agent Skills pour les enseignants du primaire et du secondaire (K-12)
+Code source et cadre d'évaluation des agent skills fournis avec [Claude for Teachers](https://claude.com/solutions/teachers).
 
-Included are four skills:
-- `k12-lesson-plan-creation`: Builds classroom-ready, standards-aligned lesson plans, optionally aligned to a teacher's curriculum
-- `k12-lesson-differentiation`: Adapts an existing lesson into tiered versions (below / at / above proficiency-level) and for specific student needs, keeping core content consistent across tiers
-- `k12-lesson-prep`: A prep partner for a lesson the teacher already has; works through the key student task with them and leaves a short teacher-only prep note
-- `k12-check-for-understanding`: Builds a 1–3 item formative check for a math standard, with distractors drawn from documented misconceptions and a teacher guide routing each response to a next step
+Le dépôt contient quatre skills :
+- `k12-lesson-plan-creation` : crée des plans de séance prêts à l'emploi, conformes aux programmes et, si l'enseignant le souhaite, alignés sur sa propre progression
+- `k12-lesson-differentiation` : adapte une séance existante en plusieurs versions (en dessous du niveau attendu, au niveau attendu, au-dessus) et à des besoins particuliers d'élèves, en gardant le même contenu essentiel d'une version à l'autre
+- `k12-lesson-prep` : aide l'enseignant à préparer une séance qu'il a déjà ; parcourt avec lui la tâche principale des élèves et lui laisse une courte note de préparation, qui lui est réservée
+- `k12-check-for-understanding` : crée une évaluation formative de 1 à 3 questions sur un attendu de mathématiques, avec des distracteurs tirés d'erreurs fréquentes documentées et un guide pour l'enseignant qui associe à chaque réponse une suite à donner
 
-Where noted, materials in this repo were co-developed between Anthropic and Learning Commons, who collaborated to help Claude create classroom materials that are grounded in academic standards and follow best practices from learning science research.
+Lorsque cela est indiqué, les ressources de ce dépôt ont été élaborées conjointement par Anthropic et Learning Commons. Leur collaboration vise à aider Claude à créer des supports de classe fondés sur les programmes scolaires et conformes aux bonnes pratiques issues de la recherche sur les apprentissages.
 
-The skills are written to make effective use of the Learning Commons Knowledge Graph [Claude connector](https://claude.com/connectors/learning-commons-knowledge-graph) that is included for all teachers using Claude for Teachers. This connector provides Claude with access to academic standards across all 50 states and progressions beneath them; adapt the skills if your environment does not have access to these tools.
+Les skills sont conçus pour tirer parti du [connecteur Claude](https://claude.com/connectors/learning-commons-knowledge-graph) Knowledge Graph de Learning Commons, fourni à tous les enseignants qui utilisent Claude for Teachers. Ce connecteur donne à Claude accès aux programmes scolaires des 50 États américains et aux progressions qui les détaillent ; adaptez les skills si votre environnement n'a pas accès à ces outils.
 
-## Quick start
-There are two options to use these skills:
+## Démarrage rapide
+Il y a deux façons d'utiliser ces skills :
 
-**In Claude for Teachers:**
-If you have a Claude for Teachers account, there is no extra install needed. These skills are already installed for you.
+**Dans Claude for Teachers :**
+Si vous avez un compte Claude for Teachers, vous n'avez rien à installer. Ces skills sont déjà installés pour vous.
 
-**In other places:**
-Load the plugin or skills manually. For instance, in Claude Code:
+**Ailleurs :**
+Chargez le plugin ou les skills manuellement. Par exemple, dans Claude Code :
 
 ```
 git clone https://github.com/anthropics/k12-teacher-skills
@@ -48,7 +48,7 @@ claude plugin marketplace add ./k12-teacher-skills
 claude plugin install k12-education@k12-teacher-skills
 ```
 
-## Layout
+## Organisation du dépôt
 
-- `plugin/` - Main skill content bundled as a plugin; also includes teacher-focused 3rd party MCP servers that are available for users to enable
-- `evals/` - Contains our evaluation framework and how to adapt them for your use case
+- `plugin/` : contenu principal des skills, regroupé dans un plugin ; comprend aussi des serveurs MCP tiers destinés aux enseignants, que chacun peut activer
+- `evals/` : notre cadre d'évaluation et la façon de l'adapter à votre cas d'usage
