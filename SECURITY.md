@@ -1,19 +1,19 @@
-# Security Policy
+# Politique de sécurité
 
-Thank you for helping us keep this project and the systems it interacts with secure.
+Merci de nous aider à assurer la sécurité de ce projet et des systèmes avec lesquels il interagit.
 
-## Reporting Security Issues
+## Signaler un problème de sécurité
 
-This repository is maintained by [Anthropic](https://www.anthropic.com/).
+Ce dépôt est maintenu par [Anthropic](https://www.anthropic.com/).
 
-The security of our systems and user data is Anthropic’s top priority. We appreciate 
-the work of security researchers acting in good faith in identifying and reporting potential 
-vulnerabilities.
+La sécurité de nos systèmes et des données des utilisateurs est la priorité absolue d'Anthropic. Nous apprécions
+le travail des chercheurs en sécurité qui, de bonne foi, repèrent et signalent des vulnérabilités
+potentielles.
 
-Our security program is managed on HackerOne and we ask that any validated vulnerability in 
-this functionality be reported through their 
-[submission form](https://hackerone.com/4f1f16ba-10d3-4d09-9ecc-c721aad90f24/embedded_submissions/new).
+Notre programme de sécurité est géré sur HackerOne. Nous demandons que toute vulnérabilité confirmée dans
+cette fonctionnalité soit signalée au moyen de son
+[formulaire de signalement](https://hackerone.com/4f1f16ba-10d3-4d09-9ecc-c721aad90f24/embedded_submissions/new).
 
-## Anthropic Bug Bounty
+## Programme de bug bounty d'Anthropic
 
-Our Bug Bounty Program Guidelines are defined on our [HackerOne program page](https://hackerone.com/anthropic).
+Les règles de notre programme de bug bounty sont définies sur notre [page HackerOne](https://hackerone.com/anthropic).

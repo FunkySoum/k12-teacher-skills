@@ -1,50 +1,50 @@
-# Contributing to k12-teacher-skills
+# Contribuer à k12-teacher-skills
 
-Thank you for your interest in contributing. This document explains the process and what to expect.
+Merci de votre intérêt pour ce projet. Ce document explique comment contribuer et à quoi vous attendre.
 
-## Contributor License Agreement
+## Accord de licence de contributeur
 
-Before we can accept your contribution, you must sign our Contributor License Agreement. The CLA bot will prompt you on your first pull request; sign by replying to the bot's comment. This is a one-time requirement per contributor.
+Avant que nous puissions accepter votre contribution, vous devez signer notre accord de licence de contributeur (Contributor License Agreement, CLA). Le bot CLA vous le demandera lors de votre première pull request ; pour signer, répondez à son commentaire. Chaque contributeur ne le fait qu'une fois.
 
-If you are contributing on behalf of your employer and your employer may have rights in your contribution, your employer should sign our Corporate CLA. Contact opensource-cla@anthropic.com to arrange this.
+Si vous contribuez au nom de votre employeur et que celui-ci peut avoir des droits sur votre contribution, il doit signer notre CLA d'entreprise. Écrivez à opensource-cla@anthropic.com pour l'organiser.
 
-## Getting started
+## Pour commencer
 
-### Prerequisites
+### Prérequis
 
-None.
+Aucun.
 
-### Development setup
+### Installation pour le développement
 
 ```
 git clone https://github.com/anthropics/k12-teacher-skills
 ```
 
-### Running tests
+### Lancer les tests
 
-To test the skill or your changes, load them into Claude.
+Pour tester le skill ou vos modifications, chargez-les dans Claude.
 
-## How to contribute
+## Comment contribuer
 
-### Reporting issues
+### Signaler un problème
 
-Open an issue on GitHub. When reporting a bug, include steps to reproduce, expected behavior, actual behavior, environment details, and relevant logs or error messages.
+Ouvrez une issue sur GitHub. Pour signaler un bug, indiquez les étapes pour le reproduire, le comportement attendu, le comportement observé, les détails de votre environnement et les journaux ou messages d'erreur utiles.
 
-### Submitting pull requests
-
-
-1. Fork the repository and create a branch from `main`.
-2. Make your changes, following the code style guidelines below.
-3. Add or update tests as appropriate.
-4. Update documentation if your change affects public APIs or user-facing behavior.
-5. Run the test suite and confirm all tests pass.
-6. Open a pull request with a clear description of the change and its motivation.
+### Proposer une pull request
 
 
-## Review process
+1. Faites un fork du dépôt et créez une branche à partir de `main`.
+2. Faites vos modifications en suivant les règles de style de code ci-dessous.
+3. Ajoutez ou mettez à jour les tests si nécessaire.
+4. Mettez à jour la documentation si votre modification touche des API publiques ou un comportement visible par l'utilisateur.
+5. Lancez la suite de tests et vérifiez que tous les tests passent.
+6. Ouvrez une pull request qui décrit clairement la modification et sa raison d'être.
 
-All pull requests require review from at least one maintainer before merging. We aim to provide initial feedback within a week or two.
+
+## Relecture
+
+Toute pull request doit être relue par au moins un mainteneur avant d'être fusionnée. Nous essayons de donner un premier retour sous une à deux semaines.
 
 ## Questions
 
-Open a discussion on GitHub.
+Ouvrez une discussion sur GitHub.

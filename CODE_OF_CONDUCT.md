@@ -1,37 +1,37 @@
-# Code of Conduct
+# Code de conduite
 
-## Our commitment
+## Notre engagement
 
-We are committed to providing a welcoming and respectful environment for everyone who participates in this project, regardless of age, body size, disability, ethnicity, gender identity and expression, level of experience, nationality, personal appearance, race, religion, or sexual identity and orientation.
+Nous nous engageons à offrir un environnement accueillant et respectueux à toutes les personnes qui participent à ce projet, quels que soient leur âge, leur corpulence, leur handicap, leur origine ethnique, leur identité et leur expression de genre, leur niveau d'expérience, leur nationalité, leur apparence physique, leur race, leur religion, leur identité sexuelle ou leur orientation sexuelle.
 
-## Expected behavior
+## Comportements attendus
 
-* Use welcoming and inclusive language.
-* Respect differing viewpoints and experiences.
-* Accept constructive criticism gracefully.
-* Focus on what is best for the community and the project.
-* Show empathy toward other community members.
+* Employer un langage accueillant et inclusif.
+* Respecter les points de vue et les expériences différents des siens.
+* Accepter avec bienveillance les critiques constructives.
+* Privilégier ce qui est le mieux pour la communauté et pour le projet.
+* Faire preuve d'empathie envers les autres membres de la communauté.
 
-## Unacceptable behavior
+## Comportements inacceptables
 
-* Harassment, intimidation, or discrimination in any form.
-* Trolling, insulting or derogatory comments, and personal or political attacks.
-* Public or private harassment.
-* Publishing others' private information without explicit permission.
-* Other conduct that could reasonably be considered inappropriate in a professional setting.
+* Le harcèlement, l'intimidation ou la discrimination sous toutes leurs formes.
+* Le trolling, les commentaires insultants ou désobligeants et les attaques personnelles ou politiques.
+* Le harcèlement, en public ou en privé.
+* La publication d'informations privées d'autrui sans autorisation explicite.
+* Tout autre comportement qui pourrait raisonnablement être jugé déplacé dans un cadre professionnel.
 
-## Scope
+## Portée
 
-This Code of Conduct applies to all project spaces, including issues, pull requests, discussions, and any other communication channels associated with this project. It also applies when an individual is representing the project in public spaces.
+Ce code de conduite s'applique à tous les espaces du projet, y compris les issues, les pull requests, les discussions et tout autre canal de communication associé au projet. Il s'applique aussi lorsqu'une personne représente le projet dans un espace public.
 
-## Reporting
+## Signalement
 
-If you experience or witness unacceptable behavior, contact support@anthropic.com.
+Si vous subissez un comportement inacceptable ou en êtes témoin, écrivez à support@anthropic.com.
 
-## Enforcement
+## Application
 
-Participants who violate this Code of Conduct may be warned, temporarily banned, or permanently removed from project participation, as determined by the project maintainers. Maintainers who do not follow or enforce this Code of Conduct may face the same consequences.
+Les participants qui enfreignent ce code de conduite peuvent recevoir un avertissement, ou être exclus temporairement ou définitivement du projet, selon la décision des mainteneurs. Les mainteneurs qui ne respectent pas ou ne font pas respecter ce code de conduite s'exposent aux mêmes conséquences.
 
 ## Attribution
 
-This Code of Conduct is adapted from the Contributor Covenant, version 2.1.
+Ce code de conduite est adapté du Contributor Covenant, version 2.1.
